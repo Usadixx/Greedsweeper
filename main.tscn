@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://7abcq5qrmvvb"]
+
+[ext_resource type="PackedScene" uid="uid://cru66tr3k6vr6" path="res://Scenes/Board.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://d304c3xm6f7fr" path="res://Scenes/Character.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node" unique_id=1354576675]
+
+[node name="Board" parent="." unique_id=1320236867 instance=ExtResource("1_ig7tw")]
+
+[node name="Character" parent="." unique_id=2019390044 instance=ExtResource("2_0xm2m")]

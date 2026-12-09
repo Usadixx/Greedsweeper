@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cru66tr3k6vr6"]
+
+[ext_resource type="PackedScene" uid="uid://4artdkbveyd3" path="res://cell.tscn" id="1_igt3p"]
+[ext_resource type="Script" uid="uid://cfscmkwvpe52a" path="res://Scripts/Board/board.gd" id="1_ml4tp"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_37q8m"]
+scenes/1/scene = ExtResource("1_igt3p")
+scenes/1/display_placeholder = true
+
+[sub_resource type="TileSet" id="TileSet_igt3p"]
+sources/0 = SubResource("TileSetScenesCollectionSource_37q8m")
+
+[node name="Board" type="TileMapLayer" unique_id=1320236867]
+tile_set = SubResource("TileSet_igt3p")
+script = ExtResource("1_ml4tp")
