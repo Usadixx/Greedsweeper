@@ -20,6 +20,7 @@ func _ready() -> void:
 	cells["empty"] = get_children()
 	setup_mines()
 	setup_numbers()
+	Globals.Cells = cells
 
 func setup_board():
 	Globals.Board = self
@@ -59,3 +60,13 @@ func get_neighbors(cell : Vector2i) -> Array:
 			if get_cell_source_id(neighbor) != -1:
 				surronding_cells.append(neighbor)
 	return surronding_cells
+
+func reveal_empty_neighbors(cell : Cell):
+	for other : Cell in cells["empty"]:
+		var neighbors := get_neighbors(local_to_map(cell.position))
+		other.revealed = true
+		for n : Cell in neighbors:
+			if other.neighbor_mines > 0:
+				other.neighbors = other.neighbor_mines
+			else:
+				reveal_empty_neighbors(other)

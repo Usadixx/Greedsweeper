@@ -5,18 +5,19 @@
 [ext_resource type="Texture2D" uid="uid://ci4pn5i021rmt" path="res://Assets/Cell/CellBG.png" id="2_7c3yk"]
 [ext_resource type="Texture2D" uid="uid://dax6v8jeutk38" path="res://Assets/Cell/Cell.png" id="3_24dme"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7c3yk"]
+atlas = ExtResource("1_2yjhv")
+region = Rect2(0, 0, 16, 16)
+filter_clip = true
+
 [node name="Cell" type="Node2D" unique_id=703442066]
 script = ExtResource("1_7c3yk")
-
-[node name="Mine" type="Sprite2D" parent="." unique_id=473587064]
-visible = false
-z_index = 1
-texture = ExtResource("1_2yjhv")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=136639741]
 texture = ExtResource("2_7c3yk")
 
 [node name="NeighborCount" type="Label" parent="BG" unique_id=41489468]
+unique_name_in_owner = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -31,6 +32,14 @@ grow_vertical = 2
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 8
 text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Tile" type="Sprite2D" parent="BG" unique_id=648582220]
+unique_name_in_owner = true
 texture = ExtResource("3_24dme")
+
+[node name="Mine" type="Sprite2D" parent="." unique_id=473587064]
+unique_name_in_owner = true
+visible = false
+texture = SubResource("AtlasTexture_7c3yk")
