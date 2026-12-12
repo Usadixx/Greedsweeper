@@ -4,8 +4,14 @@
 [ext_resource type="Script" uid="uid://wsbio0v24x14" path="res://Scripts/Cell/cell.gd" id="1_7c3yk"]
 [ext_resource type="Texture2D" uid="uid://ci4pn5i021rmt" path="res://Assets/Cell/CellBG.png" id="2_7c3yk"]
 [ext_resource type="Texture2D" uid="uid://dax6v8jeutk38" path="res://Assets/Cell/Cell.png" id="3_24dme"]
+[ext_resource type="FontFile" uid="uid://rw4hsvyb0n24" path="res://dpcomic.ttf" id="3_d5rym"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24dme"]
+atlas = ExtResource("2_7c3yk")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7c3yk"]
+resource_local_to_scene = true
 atlas = ExtResource("1_2yjhv")
 region = Rect2(0, 0, 16, 16)
 filter_clip = true
@@ -14,7 +20,7 @@ filter_clip = true
 script = ExtResource("1_7c3yk")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=136639741]
-texture = ExtResource("2_7c3yk")
+texture = SubResource("AtlasTexture_24dme")
 
 [node name="NeighborCount" type="Label" parent="BG" unique_id=41489468]
 unique_name_in_owner = true
@@ -23,23 +29,23 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -10.5
-offset_top = -14.0
-offset_right = -5.5
-offset_bottom = -2.0
+offset_left = -12.5
+offset_top = -17.5
+offset_right = -3.5
+offset_bottom = 1.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 8
+theme_override_fonts/font = ExtResource("3_d5rym")
+theme_override_font_sizes/font_size = 15
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Tile" type="Sprite2D" parent="BG" unique_id=648582220]
-unique_name_in_owner = true
-texture = ExtResource("3_24dme")
-
-[node name="Mine" type="Sprite2D" parent="." unique_id=473587064]
+[node name="Mine" type="Sprite2D" parent="BG" unique_id=473587064]
 unique_name_in_owner = true
 visible = false
 texture = SubResource("AtlasTexture_7c3yk")
+
+[node name="Tile" type="Sprite2D" parent="BG" unique_id=648582220]
+unique_name_in_owner = true
+texture = ExtResource("3_24dme")

@@ -21,11 +21,12 @@ Globals="*uid://7wkxnqahrtqj"
 
 [display]
 
-window/size/viewport_width=320
+window/size/viewport_width=480
 window/size/viewport_height=320
-window/size/window_width_override=640
-window/size/window_height_override=640
-window/stretch/mode="canvas_items"
+window/size/resizable=false
+window/size/window_width_override=1440
+window/size/window_height_override=960
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
 [file_customization]
@@ -35,6 +36,11 @@ folder_colors={
 "res://Scenes/": "orange",
 "res://Scripts/": "red"
 }
+
+[gui]
+
+theme/default_font_antialiasing=0
+theme/custom_font="uid://rw4hsvyb0n24"
 
 [input]
 

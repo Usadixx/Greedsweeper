@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bntdbbjcmbv1k"]
+
+[ext_resource type="Texture2D" uid="uid://cb0icyw88nsar" path="res://Assets/Character/Reactions/normal.png" id="1_225tm"]
+[ext_resource type="PackedScene" uid="uid://d2itnqu75p688" path="res://Scenes/border.tscn" id="2_0n0h6"]
+
+[node name="Reactor" type="Control" unique_id=1856909392]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Emotion" type="TextureRect" parent="." unique_id=513335618]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("1_225tm")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="Border" parent="." unique_id=743977815 instance=ExtResource("2_0n0h6")]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0

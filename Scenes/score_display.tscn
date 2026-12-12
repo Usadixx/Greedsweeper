@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dxvgbm3jefbfk"]
+
+[node name="Score" type="RichTextLabel" unique_id=369648355]
+z_index = 99
+clip_contents = false
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_colors/default_color = Color(1, 0.79607844, 0.21960784, 1)
+theme_override_colors/font_outline_color = Color(0.92941177, 0.39215687, 0.17254902, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[font_size=20]$[/font_size]0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

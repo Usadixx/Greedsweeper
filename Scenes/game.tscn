@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bnp85nhqeup3q"]
+
+[ext_resource type="Script" uid="uid://d3x6pjeev7y5p" path="res://Scripts/game.gd" id="1_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://cru66tr3k6vr6" path="res://Scenes/board.tscn" id="1_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://d2itnqu75p688" path="res://Scenes/border.tscn" id="2_3dryh"]
+[ext_resource type="PackedScene" uid="uid://d304c3xm6f7fr" path="res://Scenes/character.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bntdbbjcmbv1k" path="res://Scenes/reactor.tscn" id="4_3dryh"]
+[ext_resource type="Script" uid="uid://b60swlopci7oo" path="res://Scripts/hud.gd" id="4_i6g32"]
+[ext_resource type="PackedScene" uid="uid://cdqc2ckyndhk" path="res://Scenes/money_label.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://btws1smtp3cg0" path="res://Scenes/round_label.tscn" id="8_v158k"]
+
+[node name="Game" type="Node" unique_id=1943434701]
+script = ExtResource("1_1l0tm")
+
+[node name="Gameplay" type="Node" parent="." unique_id=1534372792]
+
+[node name="Board" parent="Gameplay" unique_id=1320236867 instance=ExtResource("1_qxrlw")]
+position = Vector2(48, 120)
+width = 11
+height = 11
+
+[node name="Border" parent="Gameplay/Board" unique_id=743977815 instance=ExtResource("2_3dryh")]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 192.0
+offset_bottom = 192.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Character" parent="Gameplay" unique_id=2019390044 instance=ExtResource("2_wrm1d")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2020098720]
+script = ExtResource("4_i6g32")
+
+[node name="BG" type="ColorRect" parent="HUD" unique_id=1424072980]
+offset_left = 280.0
+offset_top = -16.0
+offset_right = 496.0
+offset_bottom = 336.0
+color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+
+[node name="Border" parent="HUD/BG" unique_id=980994055 instance=ExtResource("2_3dryh")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="HUD" unique_id=1622841403]
+layout_mode = 3
+anchor_left = 0.6166667
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Reactor" parent="HUD/Control" unique_id=520779771 instance=ExtResource("4_3dryh")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = 9.0
+offset_right = 38.0
+offset_bottom = 89.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Control" unique_id=1968575051]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 104.0
+offset_right = -8.0
+offset_bottom = 136.0
+grow_horizontal = 2
+
+[node name="MoneyLabel" parent="HUD/Control/HBoxContainer" unique_id=369648355 instance=ExtResource("5_wowpa")]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="HUD/Control/HBoxContainer" unique_id=1871924987]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="RoundLabel" parent="HUD/Control/HBoxContainer" unique_id=1488640881 instance=ExtResource("8_v158k")]
+layout_mode = 2
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quota" type="TextureProgressBar" parent="HUD/Control" unique_id=340147477]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13043478
+anchor_top = 0.45
+anchor_right = 0.3478261
+anchor_bottom = 0.975
+grow_horizontal = 2
+grow_vertical = 0
+rounded = true
+allow_greater = true
+fill_mode = 3
+metadata/_edit_use_anchors_ = true

@@ -13,3 +13,5 @@ sources/0 = SubResource("TileSetScenesCollectionSource_37q8m")
 [node name="Board" type="TileMapLayer" unique_id=1320236867]
 tile_set = SubResource("TileSet_igt3p")
 script = ExtResource("1_ml4tp")
+
+[connection signal="cell_revealed" from="." to="." method="_on_cell_revealed"]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d2itnqu75p688"]
+
+[ext_resource type="Texture2D" uid="uid://caq8cubihc23u" path="res://Assets/border.png" id="1_3v7vi"]
+
+[node name="Border" type="NinePatchRect" unique_id=743977815]
+offset_right = 36.0
+offset_bottom = 36.0
+texture = ExtResource("1_3v7vi")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1

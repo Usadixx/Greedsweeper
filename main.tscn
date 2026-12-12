@@ -1,10 +1,34 @@
 [gd_scene format=3 uid="uid://7abcq5qrmvvb"]
 
-[ext_resource type="PackedScene" uid="uid://cru66tr3k6vr6" path="res://Scenes/Board.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://d304c3xm6f7fr" path="res://Scenes/Character.tscn" id="2_0xm2m"]
+[ext_resource type="Shader" uid="uid://df2wlptk1nehc" path="res://Scripts/Shaders/background.gdshader" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bnp85nhqeup3q" path="res://Scenes/game.tscn" id="2_0xm2m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_57qmd"]
+shader = ExtResource("1_ig7tw")
+shader_parameter/polar_coordinates = false
+shader_parameter/polar_center = Vector2(0.5, 0.5)
+shader_parameter/polar_zoom = 1.0
+shader_parameter/polar_repeat = 1.0
+shader_parameter/spin_rotation = 1.0
+shader_parameter/spin_speed = 2.0
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/colour_1 = Color(0.5764706, 0.5372549, 0.18431373, 1)
+shader_parameter/colour_2 = Color(0.1646738, 0.39315754, 0.3606901, 1)
+shader_parameter/colour_3 = Color(0.32030943, 0.22688237, 0.37075853, 1)
+shader_parameter/contrast = 2.0
+shader_parameter/spin_amount = 0.36
+shader_parameter/pixel_filter = 700.0
 
 [node name="Main" type="Node" unique_id=1354576675]
 
-[node name="Board" parent="." unique_id=1320236867 instance=ExtResource("1_ig7tw")]
+[node name="BG" type="ColorRect" parent="." unique_id=297493007]
+z_index = -1
+material = SubResource("ShaderMaterial_57qmd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24705882, 1, 1, 1)
 
-[node name="Character" parent="." unique_id=2019390044 instance=ExtResource("2_0xm2m")]
+[node name="Game" parent="." unique_id=1943434701 instance=ExtResource("2_0xm2m")]
