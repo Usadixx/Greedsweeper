@@ -1,23 +1,71 @@
 [gd_scene format=3 uid="uid://bntdbbjcmbv1k"]
 
 [ext_resource type="Texture2D" uid="uid://cb0icyw88nsar" path="res://Assets/Character/Reactions/normal.png" id="1_225tm"]
+[ext_resource type="Script" uid="uid://0e5ne7p3p18v" path="res://Scripts/reactor.gd" id="1_ro6uq"]
 [ext_resource type="PackedScene" uid="uid://d2itnqu75p688" path="res://Scenes/border.tscn" id="2_0n0h6"]
+[ext_resource type="Texture2D" uid="uid://6xx0fihpcu75" path="res://Assets/Character/Reactions/success.png" id="3_l55j1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n0h6"]
+atlas = ExtResource("1_225tm")
+region = Rect2(0, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38a07"]
+atlas = ExtResource("1_225tm")
+region = Rect2(120, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiyri"]
+atlas = ExtResource("3_l55j1")
+region = Rect2(0, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5i1g0"]
+atlas = ExtResource("3_l55j1")
+region = Rect2(120, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ue3rs"]
+atlas = ExtResource("3_l55j1")
+region = Rect2(240, 0, 120, 120)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n0h6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38a07")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiyri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5i1g0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ue3rs")
+}],
+"loop": 1,
+"name": &"success",
+"speed": 5.0
+}]
 
 [node name="Reactor" type="Control" unique_id=1856909392]
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
+script = ExtResource("1_ro6uq")
 
-[node name="Emotion" type="TextureRect" parent="." unique_id=513335618]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 80.0
-offset_bottom = 72.0
-texture = ExtResource("1_225tm")
-expand_mode = 3
-stretch_mode = 4
+[node name="Emotion" type="AnimatedSprite2D" parent="." unique_id=1138395091]
+unique_name_in_owner = true
+position = Vector2(44, 44)
+scale = Vector2(0.46666667, 0.46666667)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
 
 [node name="Border" parent="." unique_id=743977815 instance=ExtResource("2_0n0h6")]
 layout_mode = 0

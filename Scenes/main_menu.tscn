@@ -56,7 +56,7 @@ anchor_bottom = 1.0
 offset_left = 127.0
 offset_top = 147.0
 offset_right = -127.0
-offset_bottom = -9.0
+offset_bottom = -27.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("2_48xlc")
@@ -88,6 +88,7 @@ theme_override_styles/focus = SubResource("StyleBoxTexture_opfnp")
 text = "Play"
 
 [node name="Settings" type="Button" parent="Panel/VBoxContainer" unique_id=1610019331]
+visible = false
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
@@ -112,6 +113,21 @@ theme_override_styles/pressed_mirrored = ExtResource("2_48xlc")
 theme_override_styles/hover = ExtResource("2_48xlc")
 theme_override_styles/focus = SubResource("StyleBoxTexture_opfnp")
 text = "Quit"
+
+[node name="HighScore" type="RichTextLabel" parent="." unique_id=1903164402]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 128.0
+offset_bottom = 48.0
+theme_override_colors/default_color = Color(1, 0.79607844, 0.21960784, 1)
+theme_override_colors/font_outline_color = Color(0.92941177, 0.39215687, 0.17254902, 1)
+theme_override_constants/outline_size = 5
+bbcode_enabled = true
+text = "Highscore: 0"
+autowrap_mode = 0
 
 [connection signal="pressed" from="Panel/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Settings" to="." method="_on_settings_pressed"]

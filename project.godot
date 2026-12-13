@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Big Money Multiplicity"
+config/name="Greedsweeper"
 run/main_scene="uid://7abcq5qrmvvb"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"

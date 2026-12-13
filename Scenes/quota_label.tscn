@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://4nyu2birw11k"]
+
+[ext_resource type="Script" uid="uid://dh5xriypmu2ic" path="res://Scripts/quota_label.gd" id="1_2a1l7"]
+
+[node name="QuotaLabel" type="RichTextLabel" unique_id=1891946744]
+clip_contents = false
+offset_right = 128.0
+offset_bottom = 16.0
+theme_override_colors/default_color = Color(0.70980394, 0.85490197, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[wave amp=5.0 freq=5.0 connected=1]Money needed: 0$"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_2a1l7")

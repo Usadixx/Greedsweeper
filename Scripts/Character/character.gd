@@ -42,6 +42,7 @@ func grid_mine():
 	if Globals.cells.is_empty(): return
 	var current := Globals.board.local_to_map(Globals.board.to_local(global_position))
 	for cell : Cell in Globals.cells["empty"] + Globals.cells["mines"]:
+		if !is_instance_valid(cell): continue
 		var cell_pos := Globals.board.local_to_map(Globals.board.to_local(cell.global_position))
 		if cell_pos == current:
 			if first:
@@ -60,7 +61,9 @@ func board_clear():
 	tween.tween_property(self, "position", Globals.board.to_global(Globals.board.map_to_local(Globals.board.get_used_cells().pick_random())), 1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	sprite.play("default")
+	first = true
 	can_move = true
+	Globals.board_start.emit()
 
 func explode():
 	speed_modifier = 5

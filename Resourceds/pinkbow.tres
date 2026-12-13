@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://dg17hrwd4wvcv"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resourceds/artifact_template.gd" id="1_vuolt"]
+[ext_resource type="Texture2D" uid="uid://c8jlx8u0b7bmo" path="res://Assets/Artifacts/pinkbow.png" id="2_pekiy"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_vuolt")
+name = "Pinkbow"
+texture = ExtResource("2_pekiy")
+cost = 500
+description = "*0.5 flat multiplier on money"
+function = "chocolate"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

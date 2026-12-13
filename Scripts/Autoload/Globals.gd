@@ -3,9 +3,12 @@ extends Node
 signal score_changed(amount : int)
 signal board_count_changed()
 signal change_scene(scene : String)
+signal board_start
 signal board_clear
+signal round_start()
 signal round_clear
 signal game_over
+signal artifact_bought(artifact : Artifact)
 
 # for the board
 var board : TileMapLayer
@@ -18,15 +21,17 @@ var board_count : int = 0:
 
 # for the playwr
 var player_pos : Vector2
+var artifacts : Array[String] = []
 
 #for score
 
 var canvas_layer : CanvasLayer
 var score_pos : Vector2 = Vector2(384, 120)
 var high_Score : int = 0
-var previous_score : int = 0
 var curent_score : int = 0
 var combo_level : int = 0
+var quota_needed : int = 0
+var round_number : int = 1
 
 func add_score(amount : int, from : Vector2):
 	var tween : Tween = create_tween()

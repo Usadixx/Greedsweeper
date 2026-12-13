@@ -26,9 +26,10 @@ var revealed := false:
 			revealed = new
 			Globals.board.cell_revealed.emit(self)
 			tile.hide()
-			if !has_mine: Globals.add_score(money_worth, global_position)
+			var mult : float = minf(1.0 + int(Globals.combo_level / 10) * 0.25, 3.0)
+			if !has_mine: Globals.add_score(money_worth * mult, global_position)
 			else:
-				Globals.add_score(-money_worth, global_position)
+				Globals.add_score((-money_worth * mult * 1.25), global_position)
 				explode_chain()
 
 var neighbors : int = 0:

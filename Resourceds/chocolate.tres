@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://uiwwfrynwmew"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resourceds/artifact_template.gd" id="1_lhdqm"]
+[ext_resource type="Texture2D" uid="uid://l8hgw05ykgpm" path="res://Assets/Artifacts/chocholate.png" id="2_82v70"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_lhdqm")
+name = "Chocolate"
+texture = ExtResource("2_82v70")
+cost = 3000
+description = "Immune to slowdown"
+function = "chocolate"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

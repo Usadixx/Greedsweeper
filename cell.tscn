@@ -160,7 +160,6 @@ radius = 15.0
 
 [node name="Cell" type="Node2D" unique_id=703442066]
 script = ExtResource("1_7c3yk")
-money_worth = 1
 
 [node name="BG" type="Sprite2D" parent="." unique_id=136639741]
 texture = SubResource("AtlasTexture_24dme")

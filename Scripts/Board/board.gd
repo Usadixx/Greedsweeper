@@ -5,7 +5,7 @@ signal cell_revealed(cell : Cell)
 
 @export var width : int = 10
 @export var height : int = 10
-@export var mines : int = 30
+@export var mines : int = 5
 @export var boards_per_round : int = 3
 
 var cells : Dictionary = {
@@ -18,7 +18,12 @@ const source_id : int = 0
 const alt_id : int = 1
 
 func _ready() -> void:
+	Globals.round_start.connect(_on_round_start)
 	new_board()
+
+func _on_round_start():
+	board_count = 0
+	flip_midpoint()
 
 func new_board():
 	board_count += 1
@@ -26,11 +31,10 @@ func new_board():
 	cells["empty"].clear()
 	cells["mines"].clear()
 	setup_board()
-	while get_child_count() < (width * height):
+	while get_active_cells().size() < (width * height):
 		await get_tree().process_frame
-	for i in get_children():
-		if i is Cell:
-			cells["empty"].append(i)
+	for i in get_active_cells():
+		cells["empty"].append(i)
 	setup_mines()
 	setup_numbers()
 	Globals.cells = cells
@@ -57,6 +61,7 @@ func setup_numbers():
 	for mine in cells["mines"]:
 		mine_pos.append(local_to_map(mine.position))
 	for cell in cells["empty"]:
+		cell.grid_pos = local_to_map(cell.position)
 		var count : int = 0
 		for i in get_neighbors(local_to_map(cell.position)):
 			if mine_pos.has(i):
@@ -76,12 +81,13 @@ func reveal_empty_neighbors(cell : Cell):
 				reveal_empty_neighbors(other)
 
 func _on_cell_revealed(cell: Cell) -> void:
+	if cells["empty"].is_empty(): return
 	if cell.neighbors == 0 and !cell.has_mine:
 		reveal_empty_neighbors(cell)
+	if cells["empty"].is_empty(): return
 	for c in cells["empty"]:
 		if !c.revealed:
 			return
-	
 	check_clear()
 
 func flip_board():
@@ -97,12 +103,20 @@ func flip_board():
 
 func flip_midpoint():
 	clear()
-	await get_tree().process_frame
+	while get_active_cells().size() > 0:
+		await get_tree().process_frame
 	new_board()
 
 func check_clear():
-	if board_count == boards_per_round:
-		Globals.round_clear.emit()
+	cells["empty"].clear()
+	cells["mines"].clear()
+	if board_count >= boards_per_round:
+		if Globals.quota_needed > Globals.curent_score:
+			Globals.game_over.emit()
+		else:
+			Globals.round_clear.emit()
+			Globals.round_number += 1
+			Globals.board_count = 0
 	else:
 		flip_board()
 		Globals.board_clear.emit()
@@ -123,3 +137,10 @@ func get_neighbors(cell : Vector2i) -> Array:
 			if get_cell_source_id(neighbor) != -1:
 				surronding_cells.append(neighbor)
 	return surronding_cells
+
+func get_active_cells() -> Array:
+	var active : Array = []
+	for child in get_children():
+		if child is Cell and not child.is_queued_for_deletion():
+			active.append(child)
+	return active

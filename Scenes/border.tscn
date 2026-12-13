@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://d2itnqu75p688"]
 
 [ext_resource type="Texture2D" uid="uid://caq8cubihc23u" path="res://Assets/border.png" id="1_3v7vi"]
+[ext_resource type="Script" uid="uid://dj87v2gv40pq7" path="res://Scripts/holder.gd" id="2_w36qw"]
+[ext_resource type="PackedScene" uid="uid://cdyyplbllexwb" path="res://Scenes/artifact.tscn" id="3_lptrj"]
 
 [node name="Border" type="NinePatchRect" unique_id=743977815]
 offset_right = 36.0
@@ -13,3 +15,10 @@ patch_margin_right = 16
 patch_margin_bottom = 16
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
+
+[node name="Holder" type="HBoxContainer" parent="." unique_id=617588256]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_w36qw")
+artifact_scene = ExtResource("3_lptrj")

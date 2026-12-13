@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cdyyplbllexwb"]
+
+[ext_resource type="Texture2D" uid="uid://b2qc7vaien5a5" path="res://Assets/focus.png" id="1_06uhl"]
+[ext_resource type="Script" uid="uid://cy2f7fhivk85j" path="res://Scripts/artifact.gd" id="2_bu8ek"]
+
+[node name="Artifact" type="TextureButton" unique_id=1158907655]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_06uhl")
+script = ExtResource("2_bu8ek")
+
+[node name="cost" type="RichTextLabel" parent="." unique_id=1769994454]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 49.0
+offset_right = 48.0
+offset_bottom = 89.0
+text = "$100"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="name" type="RichTextLabel" parent="." unique_id=1139089762]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = -16.0
+offset_right = 48.0
+offset_bottom = 24.0
+text = "test"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="desc" type="RichTextLabel" parent="." unique_id=880519418]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "this item is awesome aweaomeaweosmeoawme"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

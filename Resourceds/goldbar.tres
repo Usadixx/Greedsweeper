@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://bdjt251a4fd5u"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resourceds/artifact_template.gd" id="1_vuolt"]
+[ext_resource type="Texture2D" uid="uid://d1h355jxxfgwk" path="res://Assets/Artifacts/goldbar.png" id="2_pekiy"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_vuolt")
+name = "Gold Bar"
+texture = ExtResource("2_pekiy")
+cost = 1000
+description = "+35 for every tile you dig"
+function = "goldbar"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

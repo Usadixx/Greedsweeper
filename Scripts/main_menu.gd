@@ -1,7 +1,9 @@
 extends Control
 
+@onready var high_score: RichTextLabel = %HighScore
 
 func _ready() -> void:
+	high_score.text = "Highscore: " + str(Globals.high_Score)
 	$Panel/VBoxContainer/Play.grab_focus()
 
 func _on_play_pressed() -> void:
