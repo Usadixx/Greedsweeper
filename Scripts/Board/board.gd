@@ -114,9 +114,10 @@ func check_clear():
 		if Globals.quota_needed > Globals.curent_score:
 			Globals.game_over.emit()
 		else:
-			Globals.round_clear.emit()
 			Globals.round_number += 1
 			Globals.board_count = 0
+			await get_tree().create_timer(1.0).timeout
+			Globals.round_clear.emit()
 	else:
 		flip_board()
 		Globals.board_clear.emit()

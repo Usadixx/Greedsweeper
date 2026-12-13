@@ -40,4 +40,5 @@ func game_over():
 	gameover.show()
 
 func _on_main_menu_pressed() -> void:
+	gameover.hide()
 	Globals.change_scene.emit("res://Scenes/main_menu.tscn")

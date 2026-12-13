@@ -26,9 +26,12 @@ var revealed := false:
 			revealed = new
 			Globals.board.cell_revealed.emit(self)
 			tile.hide()
+			@warning_ignore("integer_division")
 			var mult : float = minf(1.0 + int(Globals.combo_level / 10) * 0.25, 3.0)
+			@warning_ignore("narrowing_conversion")
 			if !has_mine: Globals.add_score(money_worth * mult, global_position)
 			else:
+				@warning_ignore("narrowing_conversion")
 				Globals.add_score((-money_worth * mult * 1.25), global_position)
 				explode_chain()
 

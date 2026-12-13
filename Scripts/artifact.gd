@@ -1,4 +1,4 @@
-extends TextureButton
+extends Button
 class_name ArtifactPower
 
 @onready var cost: RichTextLabel = %cost
@@ -9,8 +9,8 @@ class_name ArtifactPower
 
 func setup(art : Artifact):
 	data = art
-	art_name.text = data.name
-	texture_normal = data.texture
+	art_name.text = data.name + ":"
+	icon = data.texture
 	cost.text = "$" + str(data.cost)
 	desc.text = data.description
 	show()

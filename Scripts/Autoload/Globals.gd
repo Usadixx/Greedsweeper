@@ -2,12 +2,19 @@ extends Node
 
 signal score_changed(amount : int)
 signal board_count_changed()
+@warning_ignore("unused_signal")
 signal change_scene(scene : String)
+@warning_ignore("unused_signal")
 signal board_start
+@warning_ignore("unused_signal")
 signal board_clear
+@warning_ignore("unused_signal")
 signal round_start()
+@warning_ignore("unused_signal")
 signal round_clear
+@warning_ignore("unused_signal")
 signal game_over
+@warning_ignore("unused_signal")
 signal artifact_bought(artifact : Artifact)
 
 # for the board

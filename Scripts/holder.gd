@@ -8,8 +8,9 @@ func _ready() -> void:
 
 func artifact_bought(artifact : Artifact):
 	var art : ArtifactPower = artifact_scene.instantiate()
-	artifact.disabled = true
 	add_child(art)
+	art.disabled = true
+	art.flat = true
 	art.setup(artifact)
 	art.cost.hide()
 	art.art_name.hide()

@@ -8,7 +8,7 @@ var money : int = 0:
 			offset_transform_position.y -= 2.5
 			tween.tween_property(self, "offset_transform_position:y", 0, 0.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUINT)
 			await tween.finished
-			text = "[font_size=35]$[/font_size]MONEY: " + str(money)
+			text = "[font_size=25]$[/font_size]MONEY: " + str(money)
 
 
 func _ready() -> void:

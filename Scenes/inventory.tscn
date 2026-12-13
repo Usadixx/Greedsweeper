@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://6bi4ahl3r007"]
+
+[ext_resource type="Script" uid="uid://dj87v2gv40pq7" path="res://Scripts/holder.gd" id="1_k5gp2"]
+[ext_resource type="PackedScene" uid="uid://cdyyplbllexwb" path="res://Scenes/artifact.tscn" id="2_yxepq"]
+
+[node name="Inventory" type="HBoxContainer" unique_id=507680682]
+offset_right = 32.0
+offset_bottom = 40.0
+script = ExtResource("1_k5gp2")
+artifact_scene = ExtResource("2_yxepq")

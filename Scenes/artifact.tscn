@@ -1,49 +1,118 @@
 [gd_scene format=3 uid="uid://cdyyplbllexwb"]
 
 [ext_resource type="Texture2D" uid="uid://b2qc7vaien5a5" path="res://Assets/focus.png" id="1_06uhl"]
+[ext_resource type="StyleBox" uid="uid://bceuyvmdstr12" path="res://Resourceds/button.tres" id="1_bu8ek"]
+[ext_resource type="Texture2D" uid="uid://bm454ntf35j8v" path="res://Assets/button.png" id="1_up5x6"]
 [ext_resource type="Script" uid="uid://cy2f7fhivk85j" path="res://Scripts/artifact.gd" id="2_bu8ek"]
+[ext_resource type="Texture2D" uid="uid://ch13ae6rvqox8" path="res://Assets/panel.png" id="3_gv406"]
+[ext_resource type="Texture2D" uid="uid://c8jlx8u0b7bmo" path="res://Assets/Artifacts/pinkbow.png" id="4_qdqgv"]
 
-[node name="Artifact" type="TextureButton" unique_id=1158907655]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qdqgv"]
+resource_local_to_scene = true
+texture = ExtResource("1_up5x6")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ydf5t"]
+resource_local_to_scene = true
+texture = ExtResource("3_gv406")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p3gqp"]
+resource_local_to_scene = true
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opfnp"]
+resource_local_to_scene = true
+texture = ExtResource("1_06uhl")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="Artifact" type="Button" unique_id=2040886998]
 offset_right = 40.0
 offset_bottom = 40.0
-texture_normal = ExtResource("1_06uhl")
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_qdqgv")
+theme_override_styles/normal_mirrored = ExtResource("1_bu8ek")
+theme_override_styles/pressed = ExtResource("1_bu8ek")
+theme_override_styles/pressed_mirrored = ExtResource("1_bu8ek")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ydf5t")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_p3gqp")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_p3gqp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_opfnp")
+icon = ExtResource("4_qdqgv")
+icon_alignment = 1
 script = ExtResource("2_bu8ek")
 
-[node name="cost" type="RichTextLabel" parent="." unique_id=1769994454]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2069477753]
 layout_mode = 0
-offset_top = 49.0
-offset_right = 48.0
-offset_bottom = 89.0
-text = "$100"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 1
+offset_left = 72.0
+offset_top = 7.0
+offset_right = 216.0
+offset_bottom = 64.0
 
-[node name="name" type="RichTextLabel" parent="." unique_id=1139089762]
+[node name="name" type="RichTextLabel" parent="VBoxContainer" unique_id=1139089762]
 unique_name_in_owner = true
-layout_mode = 0
-offset_top = -16.0
-offset_right = 48.0
-offset_bottom = 24.0
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.70980394, 0.85490197, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 13
 text = "test"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
-horizontal_alignment = 1
 
-[node name="desc" type="RichTextLabel" parent="." unique_id=880519418]
+[node name="cost" type="RichTextLabel" parent="VBoxContainer" unique_id=1769994454]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 64.0
-offset_right = 200.0
-offset_bottom = 40.0
+clip_contents = false
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 0.79607844, 0.21960784, 1)
+theme_override_colors/font_outline_color = Color(0.92941177, 0.39215687, 0.17254902, 1)
+theme_override_constants/outline_size = 10
+text = "$100"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="desc" type="RichTextLabel" parent="VBoxContainer" unique_id=880519418]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.70980394, 0.85490197, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "this item is awesome aweaomeaweosmeoawme"
 fit_content = true
 scroll_active = false
-vertical_alignment = 1
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
