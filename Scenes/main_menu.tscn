@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cq4ayptjaxjn5"]
+
+[ext_resource type="Texture2D" uid="uid://c03jvxrv6gogj" path="res://Assets/logo.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://bfyamkoonhu5" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://bm454ntf35j8v" path="res://Assets/button.png" id="2_1ehe0"]
+[ext_resource type="StyleBox" uid="uid://bceuyvmdstr12" path="res://Resourceds/button.tres" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://b2qc7vaien5a5" path="res://Assets/focus.png" id="5_n45e2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce3w2"]
+resource_local_to_scene = true
+texture = ExtResource("2_1ehe0")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opfnp"]
+resource_local_to_scene = true
+texture = ExtResource("5_n45e2")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="MainMenu" type="Control" unique_id=1391379464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ce3w2")
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1428143216]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.23125
+anchor_right = 0.76875
+anchor_bottom = 0.46875
+grow_horizontal = 2
+texture = ExtResource("1_28flt")
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="." unique_id=2037319599]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 127.0
+offset_top = 147.0
+offset_right = -127.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_48xlc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1392939428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = -0.5
+offset_right = -17.0
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Play" type="Button" parent="Panel/VBoxContainer" unique_id=2102622098]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = SubResource("StyleBoxTexture_ce3w2")
+theme_override_styles/normal_mirrored = ExtResource("2_48xlc")
+theme_override_styles/pressed = ExtResource("2_48xlc")
+theme_override_styles/pressed_mirrored = ExtResource("2_48xlc")
+theme_override_styles/hover = ExtResource("2_48xlc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_opfnp")
+text = "Play"
+
+[node name="Settings" type="Button" parent="Panel/VBoxContainer" unique_id=1610019331]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = SubResource("StyleBoxTexture_ce3w2")
+theme_override_styles/normal_mirrored = ExtResource("2_48xlc")
+theme_override_styles/pressed = ExtResource("2_48xlc")
+theme_override_styles/pressed_mirrored = ExtResource("2_48xlc")
+theme_override_styles/hover = ExtResource("2_48xlc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_opfnp")
+text = "Settings"
+
+[node name="Quit" type="Button" parent="Panel/VBoxContainer" unique_id=340300735]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = SubResource("StyleBoxTexture_ce3w2")
+theme_override_styles/normal_mirrored = ExtResource("2_48xlc")
+theme_override_styles/pressed = ExtResource("2_48xlc")
+theme_override_styles/pressed_mirrored = ExtResource("2_48xlc")
+theme_override_styles/hover = ExtResource("2_48xlc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_opfnp")
+text = "Quit"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

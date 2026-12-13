@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7abcq5qrmvvb"]
 
+[ext_resource type="Script" uid="uid://u4o3qx0xtrqn" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Shader" uid="uid://df2wlptk1nehc" path="res://Scripts/Shaders/background.gdshader" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://bnp85nhqeup3q" path="res://Scenes/game.tscn" id="2_0xm2m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_57qmd"]
 shader = ExtResource("1_ig7tw")
@@ -20,6 +20,7 @@ shader_parameter/spin_amount = 0.36
 shader_parameter/pixel_filter = 700.0
 
 [node name="Main" type="Node" unique_id=1354576675]
+script = ExtResource("1_h2yge")
 
 [node name="BG" type="ColorRect" parent="." unique_id=297493007]
 z_index = -1
@@ -31,4 +32,5 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.24705882, 1, 1, 1)
 
-[node name="Game" parent="." unique_id=1943434701 instance=ExtResource("2_0xm2m")]
+[node name="SceneContainer" type="Node" parent="." unique_id=1298461447]
+unique_name_in_owner = true

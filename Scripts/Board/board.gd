@@ -3,21 +3,31 @@ class_name Board
 
 signal cell_revealed(cell : Cell)
 
-@export var width : int = 16
-@export var height : int = 16
+@export var width : int = 10
+@export var height : int = 10
 @export var mines : int = 30
+@export var boards_per_round : int = 3
 
 var cells : Dictionary = {
 	"empty" : [],
 	"mines" : []
 }
+var board_count : int = 0
 
 const source_id : int = 0
 const alt_id : int = 1
 
 func _ready() -> void:
+	new_board()
+
+func new_board():
+	board_count += 1
+	Globals.board_count = board_count
+	cells["empty"].clear()
+	cells["mines"].clear()
 	setup_board()
-	await get_tree().process_frame
+	while get_child_count() < (width * height):
+		await get_tree().process_frame
 	for i in get_children():
 		if i is Cell:
 			cells["empty"].append(i)
@@ -68,6 +78,34 @@ func reveal_empty_neighbors(cell : Cell):
 func _on_cell_revealed(cell: Cell) -> void:
 	if cell.neighbors == 0 and !cell.has_mine:
 		reveal_empty_neighbors(cell)
+	for c in cells["empty"]:
+		if !c.revealed:
+			return
+	
+	check_clear()
+
+func flip_board():
+	var tween : Tween = create_tween()
+	var offset := (get_used_rect().size.y * 16) * 0.5
+	tween.set_parallel(true)
+	tween.tween_property(self, "scale:y", 0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "position:y", offset, 0.5).as_relative().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(flip_midpoint)
+	tween.tween_interval(0.05)
+	tween.chain().tween_property(self, "scale:y", 1, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position:y", -offset, 0.5).as_relative().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func flip_midpoint():
+	clear()
+	await get_tree().process_frame
+	new_board()
+
+func check_clear():
+	if board_count == boards_per_round:
+		Globals.round_clear.emit()
+	else:
+		flip_board()
+		Globals.board_clear.emit()
 
 # hamburger helper
 

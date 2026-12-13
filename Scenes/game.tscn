@@ -7,26 +7,29 @@
 [ext_resource type="PackedScene" uid="uid://bntdbbjcmbv1k" path="res://Scenes/reactor.tscn" id="4_3dryh"]
 [ext_resource type="Script" uid="uid://b60swlopci7oo" path="res://Scripts/hud.gd" id="4_i6g32"]
 [ext_resource type="PackedScene" uid="uid://cdqc2ckyndhk" path="res://Scenes/money_label.tscn" id="5_wowpa"]
+[ext_resource type="Texture2D" uid="uid://ch13ae6rvqox8" path="res://Assets/panel.png" id="7_h4fw4"]
 [ext_resource type="PackedScene" uid="uid://btws1smtp3cg0" path="res://Scenes/round_label.tscn" id="8_v158k"]
+[ext_resource type="PackedScene" uid="uid://b7cf0bhfqev1e" path="res://Scenes/combo_bar.tscn" id="10_ldgsr"]
+[ext_resource type="PackedScene" uid="uid://dbnpn487cg6pj" path="res://Scenes/shop.tscn" id="11_o5yvi"]
 
 [node name="Game" type="Node" unique_id=1943434701]
 script = ExtResource("1_1l0tm")
 
-[node name="Gameplay" type="Node" parent="." unique_id=1534372792]
+[node name="Gameplay" type="Node2D" parent="." unique_id=550441393]
+unique_name_in_owner = true
 
 [node name="Board" parent="Gameplay" unique_id=1320236867 instance=ExtResource("1_qxrlw")]
-position = Vector2(48, 120)
-width = 11
-height = 11
+position = Vector2(56, 128)
 
 [node name="Border" parent="Gameplay/Board" unique_id=743977815 instance=ExtResource("2_3dryh")]
 offset_left = -16.0
 offset_top = -16.0
-offset_right = 192.0
-offset_bottom = 192.0
+offset_right = 176.0
+offset_bottom = 176.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Character" parent="Gameplay" unique_id=2019390044 instance=ExtResource("2_wrm1d")]
+position = Vector2(-8, -8)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=2020098720]
 script = ExtResource("4_i6g32")
@@ -49,7 +52,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="HUD" unique_id=1622841403]
+[node name="HUD" type="Control" parent="HUD" unique_id=1622841403]
 layout_mode = 3
 anchor_left = 0.6166667
 anchor_right = 1.0
@@ -58,52 +61,118 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Reactor" parent="HUD/Control" unique_id=520779771 instance=ExtResource("4_3dryh")]
+[node name="Border" parent="HUD/HUD" unique_id=1730967955 instance=ExtResource("2_3dryh")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 98.0
+offset_right = 176.0
+offset_bottom = 163.0
+texture = ExtResource("7_h4fw4")
+
+[node name="Reactor" parent="HUD/HUD" unique_id=520779771 instance=ExtResource("4_3dryh")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -38.0
-offset_top = 9.0
-offset_right = 38.0
-offset_bottom = 89.0
+offset_left = -44.0
+offset_top = 7.0
+offset_right = -44.0
+offset_bottom = 7.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Control" unique_id=1968575051]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/HUD" unique_id=1968575051]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 8.0
-offset_top = 104.0
-offset_right = -8.0
-offset_bottom = 136.0
+offset_left = 7.0
+offset_top = 101.0
+offset_right = -4.0
+offset_bottom = 133.0
 grow_horizontal = 2
 
-[node name="MoneyLabel" parent="HUD/Control/HBoxContainer" unique_id=369648355 instance=ExtResource("5_wowpa")]
+[node name="MoneyLabel" parent="HUD/HUD/HBoxContainer" unique_id=369648355 instance=ExtResource("5_wowpa")]
 layout_mode = 2
+theme_override_constants/outline_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="HUD/Control/HBoxContainer" unique_id=1871924987]
+[node name="VSeparator" type="VSeparator" parent="HUD/HUD/HBoxContainer" unique_id=1871924987]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="RoundLabel" parent="HUD/Control/HBoxContainer" unique_id=1488640881 instance=ExtResource("8_v158k")]
+[node name="RoundLabel" parent="HUD/HUD/HBoxContainer" unique_id=1488640881 instance=ExtResource("8_v158k")]
 layout_mode = 2
+theme_override_colors/default_color = Color(1, 0.79607844, 0.21960784, 1)
+theme_override_colors/font_outline_color = Color(0.92941177, 0.39215687, 0.17254902, 1)
+theme_override_constants/outline_size = 8
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Quota" type="TextureProgressBar" parent="HUD/Control" unique_id=340147477]
+[node name="QuotaLbael" type="RichTextLabel" parent="HUD/HUD" unique_id=1980444450]
+clip_contents = false
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.13043478
-anchor_top = 0.45
-anchor_right = 0.3478261
-anchor_bottom = 0.975
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = 136.0
+offset_right = 64.0
+offset_bottom = 152.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.70980394, 0.85490197, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[wave amp=5.0 freq=5.0 connected=1]Money needed: 150$"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InventoryBorder" parent="HUD/HUD" unique_id=490851282 instance=ExtResource("2_3dryh")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -144.0
+offset_right = 84.0
+offset_bottom = -88.0
 grow_horizontal = 2
 grow_vertical = 0
-rounded = true
-allow_greater = true
-fill_mode = 3
+texture = ExtResource("7_h4fw4")
+patch_margin_left = 15
+patch_margin_right = 15
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="ComboBar" parent="HUD/HUD" unique_id=1042022537 instance=ExtResource("10_ldgsr")]
+layout_mode = 1
+anchor_left = 0.08695652
+anchor_top = 0.775
+anchor_right = 0.9076087
+anchor_bottom = 0.821875
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Shop" parent="HUD" unique_id=323113445 instance=ExtResource("11_o5yvi")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 0.033333335
+anchor_top = 0.05
+anchor_right = 0.53333336
+anchor_bottom = 0.9
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 metadata/_edit_use_anchors_ = true
+
+[connection signal="cell_revealed" from="Gameplay/Board" to="HUD/HUD/ComboBar" method="_on_board_cell_revealed"]

@@ -13,13 +13,13 @@ grow_horizontal = 2
 layout_mode = 0
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 64.0
-offset_bottom = 64.0
+offset_right = 80.0
+offset_bottom = 72.0
 texture = ExtResource("1_225tm")
 expand_mode = 3
 stretch_mode = 4
 
 [node name="Border" parent="." unique_id=743977815 instance=ExtResource("2_0n0h6")]
 layout_mode = 0
-offset_right = 80.0
-offset_bottom = 80.0
+offset_right = 88.0
+offset_bottom = 88.0

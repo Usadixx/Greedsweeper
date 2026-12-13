@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b7cf0bhfqev1e"]
+
+[ext_resource type="Texture2D" uid="uid://bc5v5q7amkyte" path="res://Assets/under.png" id="1_e25px"]
+[ext_resource type="Texture2D" uid="uid://cxuxitqknebmr" path="res://Assets/over.png" id="2_wb5dt"]
+[ext_resource type="Texture2D" uid="uid://x31esxli2eub" path="res://Assets/progress.png" id="3_414gu"]
+[ext_resource type="Script" uid="uid://dg6od6p5ohnqw" path="res://Scripts/combo_bar.gd" id="4_wb5dt"]
+
+[node name="ComboBar" type="TextureProgressBar" unique_id=1042022537]
+anchors_preset = -1
+anchor_left = 0.13043478
+anchor_top = 0.55
+anchor_right = 0.8695652
+anchor_bottom = 0.6
+grow_horizontal = 2
+grow_vertical = 0
+step = 0.01
+nine_patch_stretch = true
+stretch_margin_left = 16
+stretch_margin_top = 8
+stretch_margin_right = 16
+stretch_margin_bottom = 8
+texture_under = ExtResource("1_e25px")
+texture_over = ExtResource("2_wb5dt")
+texture_progress = ExtResource("3_414gu")
+script = ExtResource("4_wb5dt")
+metadata/_edit_use_anchors_ = true
+
+[node name="ComboLabel" type="RichTextLabel" parent="." unique_id=1385596973]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 13.0
+offset_right = 43.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 0.79607844, 0.21960784, 1)
+theme_override_colors/font_outline_color = Color(0.92941177, 0.39215687, 0.17254902, 1)
+theme_override_constants/outline_size = 8
+text = "Combo 11X"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=490020732]
+unique_name_in_owner = true
+wait_time = 15.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

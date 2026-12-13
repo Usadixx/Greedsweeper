@@ -6,6 +6,10 @@ class_name Cell
 @onready var tile: Sprite2D = %Tile
 @onready var mine: Sprite2D = %Mine
 @onready var count: Label = %NeighborCount
+@onready var explosion: AnimatedSprite2D = %Explosion
+@onready var explosion_collision: CollisionShape2D = %ExplosionCollision
+@onready var collision: CollisionShape2D = %Collision
+@onready var explosion_area: Area2D = %ExplosionArea
 
 var grid_pos : Vector2i
 
@@ -23,10 +27,48 @@ var revealed := false:
 			Globals.board.cell_revealed.emit(self)
 			tile.hide()
 			if !has_mine: Globals.add_score(money_worth, global_position)
-			else: Globals.add_score(-money_worth * 2, global_position)
+			else:
+				Globals.add_score(-money_worth, global_position)
+				explode_chain()
 
 var neighbors : int = 0:
 	set(new):
 		if neighbors != new:
 			neighbors = new
-			count.text = str(neighbors)
+			if neighbors > 0: 
+				count.text = str(neighbors)
+				match neighbors:
+					1:
+						count.add_theme_color_override("font_color", Color(0.278, 0.682, 0.898))
+					2:
+						count.add_theme_color_override("font_color", Color(0.216, 0.608, 0.451))
+					3:
+						count.add_theme_color_override("font_color", Color(0.929, 0.271, 0.208))
+					4:
+						count.add_theme_color_override("font_color", Color(0.929, 0.392, 0.173))
+					5:
+						count.add_theme_color_override("font_color", Color(0.49, 0.0, 0.196))
+					6:
+						count.add_theme_color_override("font_color", Color(0.443, 0.506, 0.737))
+					7:
+						count.add_theme_color_override("font_color", Color(0.525, 0.192, 0.627))
+					8:
+						count.add_theme_color_override("font_color", Color(0.196, 0.133, 0.227))
+
+func explode_chain():
+	explosion_collision.set_deferred("disabled", false)
+	await get_tree().create_timer(randf_range(0.01,0.25)).timeout
+	explosion.flip_h = randi_range(0,1)
+	explosion.play("boom")
+	for m in explosion_area.get_overlapping_areas():
+		var chain_mine : Cell = m.get_parent()
+		if !chain_mine.revealed and chain_mine.has_mine:
+			chain_mine.revealed = true
+		
+	await explosion.animation_finished
+	explosion_collision.set_deferred("disabled", true)
+
+func _on_explosion_area_body_entered(body: Node2D) -> void:
+	if body is not Player: return
+	var player : Player = body
+	player.explode()

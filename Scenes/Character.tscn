@@ -2,16 +2,37 @@
 
 [ext_resource type="Texture2D" uid="uid://b64660bvrsjek" path="res://Assets/Character/rufus.png" id="1_0y7nr"]
 [ext_resource type="Script" uid="uid://b48b4x5dpeq62" path="res://Scripts/Character/character.gd" id="1_jo2ib"]
+[ext_resource type="Texture2D" uid="uid://bojevb14g60go" path="res://Assets/Character/rufuspiece.png" id="3_owm7s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0y7nr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_owm7s")
+}],
+"loop": 1,
+"name": &"piece",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 2.0
 
 [node name="Character" type="CharacterBody2D" unique_id=2019390044]
+collision_layer = 2
 script = ExtResource("1_jo2ib")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=6809080]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=220581132]
 unique_name_in_owner = true
-texture = ExtResource("1_0y7nr")
+sprite_frames = SubResource("SpriteFrames_g4v7s")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1219093442]
 shape = SubResource("CircleShape2D_g4v7s")

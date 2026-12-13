@@ -1,11 +1,16 @@
 extends Node
 
+@onready var shop: Control = %Shop
+@onready var gameplay: Node2D = %Gameplay
 
 func _ready() -> void:
-	Globals.connect("score_changed", game_over)
+	Globals.score_changed.connect(game_over)
+	Globals.round_clear.connect(round_passed)
 
 func round_passed():
-	pass
+	gameplay.hide()
+	gameplay.process_mode = Node.PROCESS_MODE_DISABLED
+	shop.show()
 
 func game_over(_amount):
 	if Globals.curent_score < 0:

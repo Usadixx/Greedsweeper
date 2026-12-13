@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://btws1smtp3cg0"]
 
+[ext_resource type="Script" uid="uid://cn4px0kw21um8" path="res://Scripts/round_label.gd" id="1_k4ql0"]
+
 [node name="RoundLabel" type="RichTextLabel" unique_id=1488640881]
 clip_contents = false
 offset_right = 56.0
@@ -7,6 +9,7 @@ offset_bottom = 29.0
 size_flags_horizontal = 3
 theme_override_constants/outline_size = 5
 bbcode_enabled = true
-text = "[font_size=35]0[/font_size]/3 ROUND$"
+text = "[font_size=35]1[/font_size]/3 BOARD$"
 fit_content = true
 scroll_active = false
+script = ExtResource("1_k4ql0")

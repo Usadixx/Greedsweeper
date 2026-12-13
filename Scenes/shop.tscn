@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dbnpn487cg6pj"]
+
+[ext_resource type="PackedScene" uid="uid://d2itnqu75p688" path="res://Scenes/border.tscn" id="1_2shtd"]
+[ext_resource type="Texture2D" uid="uid://owwkr2n08ugg" path="res://Assets/inventorypanel.png" id="2_io27d"]
+[ext_resource type="Texture2D" uid="uid://bm454ntf35j8v" path="res://Assets/button.png" id="3_k6jq0"]
+[ext_resource type="StyleBox" uid="uid://bceuyvmdstr12" path="res://Resourceds/button.tres" id="4_3ps1r"]
+[ext_resource type="Texture2D" uid="uid://b2qc7vaien5a5" path="res://Assets/focus.png" id="5_ymrm4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce3w2"]
+resource_local_to_scene = true
+texture = ExtResource("3_k6jq0")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opfnp"]
+resource_local_to_scene = true
+texture = ExtResource("5_ymrm4")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="Shop" type="Control" unique_id=323113445]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -224.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Border" parent="." unique_id=743977815 instance=ExtResource("1_2shtd")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_io27d")
+patch_margin_left = 21
+patch_margin_right = 21
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1161937522]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -30.5
+offset_top = -16.0
+offset_right = 30.5
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Done" type="Button" parent="HBoxContainer" unique_id=1237851287]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = SubResource("StyleBoxTexture_ce3w2")
+theme_override_styles/normal_mirrored = ExtResource("4_3ps1r")
+theme_override_styles/pressed = ExtResource("4_3ps1r")
+theme_override_styles/pressed_mirrored = ExtResource("4_3ps1r")
+theme_override_styles/hover = ExtResource("4_3ps1r")
+theme_override_styles/focus = SubResource("StyleBoxTexture_opfnp")
+text = "Done"
