@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://daw2h6rk7sytk"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resourceds/artifact_template.gd" id="1_oqtwn"]
+[ext_resource type="Texture2D" uid="uid://dk56wvphdwvss" path="res://Assets/Artifacts/perfection.png" id="2_oqtwn"]
+
+[resource]
+script = ExtResource("1_oqtwn")
+name = "Perfection"
+texture = ExtResource("2_oqtwn")
+cost = 999
+description = "If no mines are revealed, +0.5X permanent multiplier"
+function = "perfection"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

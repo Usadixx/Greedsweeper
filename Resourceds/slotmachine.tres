@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://wtr33xll3nc6"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resourceds/artifact_template.gd" id="1_eiylw"]
+[ext_resource type="Texture2D" uid="uid://c7ofv57ckprfh" path="res://Assets/Artifacts/slotmachine.png" id="2_eiylw"]
+
+[resource]
+script = ExtResource("1_eiylw")
+name = "Slot Machine"
+texture = ExtResource("2_eiylw")
+cost = 777
+description = "one free reroll, safe tiles have a chance to be doubled or halved"
+function = "slotmachine"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

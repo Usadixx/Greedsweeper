@@ -4,11 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://l8hgw05ykgpm" path="res://Assets/Artifacts/chocholate.png" id="2_82v70"]
 
 [resource]
-resource_local_to_scene = true
 script = ExtResource("1_lhdqm")
 name = "Chocolate"
 texture = ExtResource("2_82v70")
-cost = 3000
-description = "Immune to slowdown"
+cost = 750
+description = "-10% from quota"
 function = "chocolate"
 metadata/_custom_type_script = "uid://bw0i46ryaloxm"

@@ -7,12 +7,14 @@ extends Node
 @onready var gameover: Control = %Gameover
 
 func _ready() -> void:
-	Globals.artifacts.clear()
 	Globals.curent_score = 0
 	Globals.quota_needed = 0
 	Globals.combo_level = 0
-	Globals.board_count = 0
 	Globals.round_number = 0
+	Globals.board_count = 0
+	Globals.permanent_mult = 0.0
+	Globals.artifacts.clear()
+	Globals.cells.clear()
 	Globals.score_changed.connect(score_changed)
 	Globals.game_over.connect(game_over)
 	Globals.round_clear.connect(round_passed)
@@ -30,13 +32,14 @@ func round_passed():
 
 func score_changed(_amount : int):
 	if Globals.curent_score < 0:
-		game_over()
+		Globals.game_over.emit()
 
 func game_over():
 	Globals.artifacts.clear()
 	gameplay.process_mode = Node.PROCESS_MODE_DISABLED
 	$HUD/Gameover/Panel/MainMenu.grab_focus()
 	Globals.high_Score = max(Globals.high_Score, Globals.curent_score)
+	Globals.save_high_score()
 	gameover.show()
 
 func _on_main_menu_pressed() -> void:

@@ -28,8 +28,13 @@ var revealed := false:
 			tile.hide()
 			@warning_ignore("integer_division")
 			var mult : float = minf(1.0 + int(Globals.combo_level / 10) * 0.25, 3.0)
+			mult += Globals.permanent_mult
+			if Globals.artifacts.has("pinkbow"): mult += 0.5
 			@warning_ignore("narrowing_conversion")
-			if !has_mine: Globals.add_score(money_worth * mult, global_position)
+			if !has_mine:
+				if Globals.artifacts.has("slotmachine") and neighbors == 0: mult *= 2.0 if randi_range(0, 1) == 1 else 0.5
+				@warning_ignore("narrowing_conversion")
+				Globals.add_score(money_worth * mult, global_position)
 			else:
 				@warning_ignore("narrowing_conversion")
 				Globals.add_score((-money_worth * mult * 1.25), global_position)
@@ -58,6 +63,10 @@ var neighbors : int = 0:
 						count.add_theme_color_override("font_color", Color(0.525, 0.192, 0.627))
 					8:
 						count.add_theme_color_override("font_color", Color(0.196, 0.133, 0.227))
+
+func _ready() -> void:
+	money_worth += Globals.round_number * 2
+	if Globals.artifacts.has("goldbar"): money_worth += 35
 
 func explode_chain():
 	explosion_collision.set_deferred("disabled", false)

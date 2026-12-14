@@ -10,6 +10,9 @@ func _ready() -> void:
 	Globals.board_clear.connect(timer_pause.bind(true))
 	Globals.round_start.connect(timer_pause.bind(false))
 	Globals.round_clear.connect(timer_pause.bind(true))
+	Globals.artifact_bought.connect(func(art):
+		if art.function == "clock": timer.wait_time += 5
+		)
 	max_value = timer.wait_time
 
 func _process(_delta: float) -> void:
@@ -21,11 +24,12 @@ func _on_board_cell_revealed(cell: Cell) -> void:
 		combo_level += 1
 		Globals.combo_level = combo_level
 		if combo_level % 10 == 0:
-			timer.wait_time -= 0.25
+			if Globals.artifacts.has("xray"): Globals.cells["mines"].pick_random().tile.modulate = Color(1.0, 1.0, 1.0, 0.498)
 			timer.wait_time = maxf(2.5, timer.wait_time - 0.25)
 			max_value = timer.wait_time
 		timer.start()
 	else:
+		@warning_ignore("narrowing_conversion")
 		combo_level -= combo_level / 2.5
 	combo_level = clamp(combo_level, 0, 999)
 	if combo_level == 0: end_combo()
@@ -42,7 +46,9 @@ func update_timer():
 
 func end_combo():
 	set_process(false)
-	timer.wait_time = 25
+	@warning_ignore("incompatible_ternary")
+	var final_time : float =  25 + (5 if Globals.artifacts.has("clock") else 0)
+	timer.wait_time = final_time
 	max_value = timer.wait_time
 	combo_level = 0
 	Globals.combo_level = combo_level

@@ -14,42 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://dbnpn487cg6pj" path="res://Scenes/shop.tscn" id="11_o5yvi"]
 [ext_resource type="PackedScene" uid="uid://88okqehrh0vs" path="res://Scenes/round_number.tscn" id="11_rfjv2"]
 [ext_resource type="PackedScene" uid="uid://6bi4ahl3r007" path="res://Scenes/inventory.tscn" id="13_7nbq1"]
-[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resourceds/artifact_template.gd" id="14_iivbl"]
 [ext_resource type="Texture2D" uid="uid://bm454ntf35j8v" path="res://Assets/button.png" id="14_nb51f"]
-[ext_resource type="Texture2D" uid="uid://l8hgw05ykgpm" path="res://Assets/Artifacts/chocholate.png" id="15_7nbq1"]
 [ext_resource type="Texture2D" uid="uid://b2qc7vaien5a5" path="res://Assets/focus.png" id="15_nnt18"]
-[ext_resource type="Texture2D" uid="uid://d1h355jxxfgwk" path="res://Assets/Artifacts/goldbar.png" id="16_exi56"]
-[ext_resource type="Texture2D" uid="uid://c8jlx8u0b7bmo" path="res://Assets/Artifacts/pinkbow.png" id="17_7t8sx"]
-
-[sub_resource type="Resource" id="Resource_7nbq1"]
-resource_local_to_scene = true
-script = ExtResource("14_iivbl")
-name = "Chocolate"
-texture = ExtResource("15_7nbq1")
-cost = 3000
-description = "Immune to slowdown"
-function = "chocolate"
-metadata/_custom_type_script = "uid://bw0i46ryaloxm"
-
-[sub_resource type="Resource" id="Resource_exi56"]
-resource_local_to_scene = true
-script = ExtResource("14_iivbl")
-name = "Gold Bar"
-texture = ExtResource("16_exi56")
-cost = 1000
-description = "+35 for every tile you dig"
-function = "goldbar"
-metadata/_custom_type_script = "uid://bw0i46ryaloxm"
-
-[sub_resource type="Resource" id="Resource_7t8sx"]
-resource_local_to_scene = true
-script = ExtResource("14_iivbl")
-name = "Pinkbow"
-texture = ExtResource("17_7t8sx")
-cost = 500
-description = "*0.5 flat multiplier on money"
-function = "chocolate"
-metadata/_custom_type_script = "uid://bw0i46ryaloxm"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ewbju"]
 resource_local_to_scene = true
@@ -92,9 +58,7 @@ unique_name_in_owner = true
 
 [node name="Board" parent="Gameplay" unique_id=1320236867 instance=ExtResource("1_qxrlw")]
 unique_name_in_owner = true
-position = Vector2(56, 128)
-mines = 25
-boards_per_round = 2
+position = Vector2(48, 128)
 
 [node name="Border" parent="Gameplay/Board" unique_id=743977815 instance=ExtResource("2_3dryh")]
 offset_left = -16.0
@@ -118,7 +82,8 @@ color = Color(0.19607843, 0.13333334, 0.22745098, 1)
 
 [node name="Border" parent="HUD/BG" unique_id=980994055 instance=ExtResource("2_3dryh")]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = -0.074074075
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = 0.0
@@ -151,7 +116,7 @@ vertical_alignment = 1
 
 [node name="HUD" type="Control" parent="HUD" unique_id=1622841403]
 layout_mode = 3
-anchor_left = 0.6166667
+anchor_left = 0.5833333
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -162,7 +127,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_left = 8.0
 offset_top = 112.0
-offset_right = 176.0
+offset_right = 192.0
 offset_bottom = 177.0
 texture = ExtResource("7_h4fw4")
 
@@ -172,17 +137,17 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -44.0
-offset_top = 16.0
+offset_top = 19.0
 offset_right = -44.0
-offset_bottom = 16.0
+offset_bottom = 19.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HUD/HUD" unique_id=1968575051]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 8.0
+offset_left = 16.0
 offset_top = 120.0
-offset_right = -3.0
+offset_right = -16.0
 offset_bottom = 152.0
 grow_horizontal = 2
 
@@ -211,18 +176,29 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="QuotaLabel" parent="HUD/HUD" unique_id=1891946744 instance=ExtResource("10_rku1e")]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 152.0
-offset_right = 148.0
-offset_bottom = 168.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -8.0
+offset_right = 54.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="RoundNumber" parent="HUD/HUD" unique_id=800972189 instance=ExtResource("11_rfjv2")]
-layout_mode = 0
-offset_left = 65.0
-offset_top = -5.0
-offset_right = 121.0
-offset_bottom = 27.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_top = -6.0
+offset_right = 28.0
+offset_bottom = 26.0
+grow_horizontal = 2
 
 [node name="ComboBar" parent="HUD/HUD" unique_id=1042022537 instance=ExtResource("10_ldgsr")]
 layout_mode = 1
@@ -239,29 +215,31 @@ grow_vertical = 1
 layout_mode = 0
 offset_left = 8.0
 offset_top = 184.0
-offset_right = 176.0
+offset_right = 192.0
 offset_bottom = 248.0
+alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="HUD/HUD" unique_id=138135392]
+visible = false
 layout_mode = 0
 offset_left = 8.0
 offset_top = 240.0
-offset_right = 176.0
+offset_right = 192.0
 offset_bottom = 248.0
 
 [node name="Shop" parent="HUD" unique_id=323113445 instance=ExtResource("11_o5yvi")]
 unique_name_in_owner = true
 visible = false
+z_index = -1
 anchors_preset = -1
 anchor_left = 0.033333335
-anchor_top = 0.05
+anchor_top = 0.075
 anchor_right = 0.53333336
-anchor_bottom = 0.9
+anchor_bottom = 0.875
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 0.0
 offset_bottom = 0.0
-artifacts = Array[ExtResource("14_iivbl")]([SubResource("Resource_7nbq1"), SubResource("Resource_exi56"), SubResource("Resource_7t8sx")])
 metadata/_edit_use_anchors_ = true
 
 [node name="Gameover" type="Control" parent="HUD" unique_id=33968243]
@@ -329,3 +307,4 @@ metadata/_edit_use_anchors_ = true
 
 [connection signal="cell_revealed" from="Gameplay/Board" to="HUD/HUD/ComboBar" method="_on_board_cell_revealed"]
 [connection signal="pressed" from="HUD/Gameover/Panel/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="HUD/Gameover/Panel/MainMenu" to="HUD" method="transition" binds= [false]]

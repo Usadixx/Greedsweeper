@@ -9,9 +9,17 @@ func _ready() -> void:
 func artifact_bought(artifact : Artifact):
 	var art : ArtifactPower = artifact_scene.instantiate()
 	add_child(art)
-	art.disabled = true
+	art.pressed.disconnect(art._on_pressed)
+	art.pressed.connect(func():sell_artifact(art))
 	art.flat = true
 	art.setup(artifact)
 	art.cost.hide()
 	art.art_name.hide()
 	art.desc.hide()
+	art.sell.show()
+	art.sell.text = str(art.sell_value)
+
+func sell_artifact(artifact : ArtifactPower):
+	Globals.curent_score += artifact.sell_value
+	Globals.artifacts.erase(artifact.data.function)
+	artifact.queue_free()

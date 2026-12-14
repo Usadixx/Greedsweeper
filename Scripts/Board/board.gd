@@ -1,11 +1,12 @@
 extends TileMapLayer
 class_name Board
 
+@warning_ignore("unused_signal")
 signal cell_revealed(cell : Cell)
 
 @export var width : int = 10
 @export var height : int = 10
-@export var mines : int = 5
+@export var mines : int = 30
 @export var boards_per_round : int = 3
 
 var cells : Dictionary = {
@@ -23,6 +24,8 @@ func _ready() -> void:
 
 func _on_round_start():
 	board_count = 0
+	@warning_ignore("integer_division")
+	boards_per_round = maxi(3 - int(Globals.round_number / 2), 1)
 	flip_midpoint()
 
 func new_board():
@@ -108,13 +111,23 @@ func flip_midpoint():
 	new_board()
 
 func check_clear():
+	if Globals.artifacts.has("perfection") and !cells["mines"].any(func(i): return i.revealed): Globals.permanent_mult += 0.5
+	if Globals.artifacts.has("taxreturn"):
+		var count : int = 0
+		for c in cells["empty"] + cells["mines"]:
+			if is_instance_valid(c) and !c.revealed:
+				count += 1
+		if count > 0:
+			Globals.add_score(count * 15, global_position)
 	cells["empty"].clear()
 	cells["mines"].clear()
-	if board_count >= boards_per_round:
+	if board_count >= boards_per_round or Globals.curent_score >= Globals.quota_needed:
 		if Globals.quota_needed > Globals.curent_score:
 			Globals.game_over.emit()
 		else:
+			Globals.board_clear.emit()
 			Globals.round_number += 1
+			if Globals.artifacts.has("redprism"): Globals.permanent_mult += 0.125
 			Globals.board_count = 0
 			await get_tree().create_timer(1.0).timeout
 			Globals.round_clear.emit()

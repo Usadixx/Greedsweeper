@@ -4,11 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://c8jlx8u0b7bmo" path="res://Assets/Artifacts/pinkbow.png" id="2_pekiy"]
 
 [resource]
-resource_local_to_scene = true
 script = ExtResource("1_vuolt")
 name = "Pinkbow"
 texture = ExtResource("2_pekiy")
-cost = 500
-description = "*0.5 flat multiplier on money"
-function = "chocolate"
+cost = 100
+description = "*0.5X flat multiplier on money"
+function = "pinkbow"
 metadata/_custom_type_script = "uid://bw0i46ryaloxm"
