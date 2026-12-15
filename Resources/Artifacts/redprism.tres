@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://wtxstx5td1cc"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_vhyiw"]
+[ext_resource type="Texture2D" uid="uid://bfrud2swumha7" path="res://Assets/Artifacts/redprysm.png" id="2_vhyiw"]
+
+[resource]
+script = ExtResource("1_vhyiw")
+name = "Red Prism"
+texture = ExtResource("2_vhyiw")
+cost = 750
+description = "+0.125X permanent multiplier per round"
+function = "redprism"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

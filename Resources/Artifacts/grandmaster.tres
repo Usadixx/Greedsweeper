@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://droewiwvogfit"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_bd5ti"]
+[ext_resource type="Texture2D" uid="uid://qqrs0uxaejgb" path="res://Assets/Artifacts/Grandmaster.png" id="2_m7u7p"]
+
+[resource]
+script = ExtResource("1_bd5ti")
+name = "Grandmaster"
+texture = ExtResource("2_m7u7p")
+cost = 1500
+description = "Every final board gives a 1.5X multiplier to safe tiles"
+function = "grandmaster"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

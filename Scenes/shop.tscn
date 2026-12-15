@@ -2,27 +2,39 @@
 
 [ext_resource type="PackedScene" uid="uid://d2itnqu75p688" path="res://Scenes/border.tscn" id="1_2shtd"]
 [ext_resource type="Script" uid="uid://t0vxfuxcdya0" path="res://Scripts/shop.gd" id="1_3ps1r"]
-[ext_resource type="Resource" uid="uid://uiwwfrynwmew" path="res://Resourceds/chocolate.tres" id="2_5xp22"]
 [ext_resource type="Texture2D" uid="uid://owwkr2n08ugg" path="res://Assets/inventorypanel.png" id="2_io27d"]
-[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resourceds/artifact_template.gd" id="2_ow1eo"]
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="2_ow1eo"]
 [ext_resource type="PackedScene" uid="uid://cdyyplbllexwb" path="res://Scenes/artifact.tscn" id="2_ymrm4"]
 [ext_resource type="Texture2D" uid="uid://bm454ntf35j8v" path="res://Assets/button.png" id="3_k6jq0"]
-[ext_resource type="Resource" uid="uid://bdjt251a4fd5u" path="res://Resourceds/goldbar.tres" id="3_ow1eo"]
-[ext_resource type="StyleBox" uid="uid://bceuyvmdstr12" path="res://Resourceds/button.tres" id="4_3ps1r"]
-[ext_resource type="Resource" uid="uid://c2waw80e22v7r" path="res://Resourceds/clock.tres" id="4_jhx1v"]
-[ext_resource type="Resource" uid="uid://dg17hrwd4wvcv" path="res://Resourceds/pinkbow.tres" id="4_k6pkm"]
-[ext_resource type="Resource" uid="uid://besrvqrk3g0rs" path="res://Resourceds/cubicbomb.tres" id="5_dvu38"]
+[ext_resource type="Resource" uid="uid://cabn8n442a2ok" path="res://Resources/Artifacts/battery.tres" id="3_t7de3"]
+[ext_resource type="StyleBox" uid="uid://bceuyvmdstr12" path="res://Resources/button.tres" id="4_3ps1r"]
+[ext_resource type="Resource" uid="uid://c1o4renu63in2" path="res://Resources/Artifacts/blueprism.tres" id="4_hvvn1"]
+[ext_resource type="Resource" uid="uid://uiwwfrynwmew" path="res://Resources/Artifacts/chocolate.tres" id="5_1bx8h"]
 [ext_resource type="Texture2D" uid="uid://b2qc7vaien5a5" path="res://Assets/focus.png" id="5_ymrm4"]
-[ext_resource type="Resource" uid="uid://dqu2cdeokfuow" path="res://Resourceds/hermesboots.tres" id="7_k7yfq"]
-[ext_resource type="Resource" uid="uid://cltkvrlqqq8yk" path="res://Resourceds/luckyclover.tres" id="8_6rctg"]
-[ext_resource type="Resource" uid="uid://c2o8fci56bx7o" path="res://Resourceds/landmine.tres" id="8_dvu38"]
-[ext_resource type="Resource" uid="uid://1cnd7jxqrg8s" path="res://Resourceds/magnet.tres" id="9_1shhe"]
-[ext_resource type="Resource" uid="uid://daw2h6rk7sytk" path="res://Resourceds/perfection.tres" id="10_n1qjt"]
-[ext_resource type="Resource" uid="uid://wtxstx5td1cc" path="res://Resourceds/redprism.tres" id="12_ik0jt"]
+[ext_resource type="Resource" uid="uid://c2waw80e22v7r" path="res://Resources/Artifacts/clock.tres" id="6_bd3tj"]
+[ext_resource type="Resource" uid="uid://besrvqrk3g0rs" path="res://Resources/Artifacts/cubicbomb.tres" id="7_3ujtm"]
+[ext_resource type="Resource" uid="uid://5w16qm5nwo81" path="res://Resources/Artifacts/friendlysmile.tres" id="8_ecslm"]
+[ext_resource type="Resource" uid="uid://bdjt251a4fd5u" path="res://Resources/Artifacts/goldbar.tres" id="9_wdw6i"]
+[ext_resource type="Resource" uid="uid://droewiwvogfit" path="res://Resources/Artifacts/grandmaster.tres" id="10_8crsr"]
+[ext_resource type="Resource" uid="uid://dqu2cdeokfuow" path="res://Resources/Artifacts/hermesboots.tres" id="11_rjsrv"]
+[ext_resource type="Resource" uid="uid://c2o8fci56bx7o" path="res://Resources/Artifacts/landmine.tres" id="12_2x7ys"]
 [ext_resource type="Texture2D" uid="uid://ch13ae6rvqox8" path="res://Assets/panel.png" id="12_k6pkm"]
-[ext_resource type="Resource" uid="uid://wtr33xll3nc6" path="res://Resourceds/slotmachine.tres" id="13_lkkvn"]
-[ext_resource type="Resource" uid="uid://b5y1r656wvr7w" path="res://Resourceds/taxreturn.tres" id="14_xv2t3"]
-[ext_resource type="Resource" uid="uid://n7ltxpbbc67l" path="res://Resourceds/xray.tres" id="15_0icju"]
+[ext_resource type="Resource" uid="uid://cltkvrlqqq8yk" path="res://Resources/Artifacts/luckyclover.tres" id="13_5menp"]
+[ext_resource type="Resource" uid="uid://1cnd7jxqrg8s" path="res://Resources/Artifacts/magnet.tres" id="14_4lu2m"]
+[ext_resource type="Resource" uid="uid://cpfwe50kc7do" path="res://Resources/Artifacts/martshat.tres" id="15_54a3j"]
+[ext_resource type="Resource" uid="uid://lkvakdl64frt" path="res://Resources/Artifacts/minefield.tres" id="16_vcmnq"]
+[ext_resource type="Resource" uid="uid://cv1k1gy5nsphl" path="res://Resources/Artifacts/nickel.tres" id="17_n8j25"]
+[ext_resource type="Resource" uid="uid://q7t0c6w38n2v" path="res://Resources/Artifacts/nocap.tres" id="18_oscnn"]
+[ext_resource type="Resource" uid="uid://bwv0aoewlydsv" path="res://Resources/Artifacts/pacifist.tres" id="19_lv45t"]
+[ext_resource type="Resource" uid="uid://daw2h6rk7sytk" path="res://Resources/Artifacts/perfection.tres" id="20_l0nv7"]
+[ext_resource type="Resource" uid="uid://ccuato1mgtqgl" path="res://Resources/Artifacts/piggybank.tres" id="21_0plxm"]
+[ext_resource type="Resource" uid="uid://dg17hrwd4wvcv" path="res://Resources/Artifacts/pinkbow.tres" id="22_enlih"]
+[ext_resource type="Resource" uid="uid://wtxstx5td1cc" path="res://Resources/Artifacts/redprism.tres" id="23_hwak5"]
+[ext_resource type="Resource" uid="uid://beknqlkp00bk8" path="res://Resources/Artifacts/rkey.tres" id="24_njmk8"]
+[ext_resource type="Resource" uid="uid://wtr33xll3nc6" path="res://Resources/Artifacts/slotmachine.tres" id="25_ocemu"]
+[ext_resource type="Resource" uid="uid://b5y1r656wvr7w" path="res://Resources/Artifacts/taxreturn.tres" id="26_nl1ft"]
+[ext_resource type="Resource" uid="uid://cmdya5qpx2svf" path="res://Resources/Artifacts/wirecutter.tres" id="27_c7p3u"]
+[ext_resource type="Resource" uid="uid://n7ltxpbbc67l" path="res://Resources/Artifacts/xray.tres" id="28_bju5g"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce3w2"]
 resource_local_to_scene = true
@@ -69,7 +81,7 @@ offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3ps1r")
-artifacts = Array[ExtResource("2_ow1eo")]([ExtResource("2_5xp22"), ExtResource("4_jhx1v"), ExtResource("5_dvu38"), ExtResource("3_ow1eo"), ExtResource("7_k7yfq"), ExtResource("8_dvu38"), ExtResource("8_6rctg"), ExtResource("9_1shhe"), ExtResource("10_n1qjt"), ExtResource("4_k6pkm"), ExtResource("12_ik0jt"), ExtResource("13_lkkvn"), ExtResource("14_xv2t3"), ExtResource("15_0icju")])
+artifacts = Array[ExtResource("2_ow1eo")]([ExtResource("3_t7de3"), ExtResource("4_hvvn1"), ExtResource("5_1bx8h"), ExtResource("6_bd3tj"), ExtResource("7_3ujtm"), ExtResource("8_ecslm"), ExtResource("9_wdw6i"), ExtResource("10_8crsr"), ExtResource("11_rjsrv"), ExtResource("12_2x7ys"), ExtResource("13_5menp"), ExtResource("14_4lu2m"), ExtResource("15_54a3j"), ExtResource("16_vcmnq"), ExtResource("17_n8j25"), ExtResource("18_oscnn"), ExtResource("19_lv45t"), ExtResource("20_l0nv7"), ExtResource("21_0plxm"), ExtResource("22_enlih"), ExtResource("23_hwak5"), ExtResource("24_njmk8"), ExtResource("25_ocemu"), ExtResource("26_nl1ft"), ExtResource("27_c7p3u"), ExtResource("28_bju5g")])
 artifact_scene = ExtResource("2_ymrm4")
 
 [node name="Panel" type="Panel" parent="." unique_id=737164509]
@@ -78,9 +90,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -16.0
-offset_top = -112.0
+offset_top = -336.0
 offset_right = 16.0
-offset_bottom = 112.0
+offset_bottom = 448.0
 grow_horizontal = 2
 grow_vertical = 2
 

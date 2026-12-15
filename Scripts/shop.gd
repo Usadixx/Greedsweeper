@@ -14,11 +14,15 @@ var free_roll : bool = false:
 
 @onready var holder: VBoxContainer = %Artifacts
 
-var can_hold := 3
+var can_hold : int = 3
+var can_reroll : int = 2
 
 func _ready() -> void:
 	reroll.text = "Reroll: " + str(reroll_cost) + "$"
+	Globals.round_start.connect(hide)
 	Globals.round_clear.connect(func():
+		can_reroll = 2
+		reroll.disabled = false
 		if Globals.artifacts.has("slotmachine"): free_roll = true
 		roll_shop()
 		)
@@ -45,9 +49,13 @@ func _on_done_pressed() -> void:
 	Globals.round_start.emit()
 
 func _on_reroll_pressed() -> void:
-	if free_roll: roll_shop()
-	elif Globals.curent_score >= reroll_cost:
+	if Globals.curent_score >= reroll_cost:
 		Globals.curent_score -= reroll_cost
+		can_reroll -= 1
 		reroll_cost += 100
 		reroll.text = "Reroll: " + str(reroll_cost) + "$"
 		roll_shop()
+	elif free_roll: 
+		roll_shop()
+	if can_reroll == 0:
+		reroll.disabled = true

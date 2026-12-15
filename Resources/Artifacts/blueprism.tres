@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://c1o4renu63in2"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_4gpnd"]
+[ext_resource type="Texture2D" uid="uid://ciwrad6tjoki4" path="res://Assets/Artifacts/blueprism.png" id="2_4gpnd"]
+
+[resource]
+script = ExtResource("1_4gpnd")
+name = "Blue Prism"
+texture = ExtResource("2_4gpnd")
+cost = 450
+description = "+100$ per board"
+function = "blueprism"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

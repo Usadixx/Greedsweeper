@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://bwv0aoewlydsv"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_wtcow"]
+[ext_resource type="Texture2D" uid="uid://b8vsuje5c85xx" path="res://Assets/Artifacts/pacifist.png" id="2_wtcow"]
+
+[resource]
+script = ExtResource("1_wtcow")
+name = "Pacifist"
+texture = ExtResource("2_wtcow")
+cost = 750
+description = "every 20 safe tile without bomb awards +100$"
+function = "pacifist"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

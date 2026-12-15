@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://n7ltxpbbc67l"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_drwuh"]
+[ext_resource type="Texture2D" uid="uid://cofuic84f5osw" path="res://Assets/Artifacts/xray.png" id="2_opn50"]
+
+[resource]
+script = ExtResource("1_drwuh")
+name = "X-ray"
+texture = ExtResource("2_opn50")
+cost = 450
+description = "Reveals a mine every 10 combo"
+function = "xray"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

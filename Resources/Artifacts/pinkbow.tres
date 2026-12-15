@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://dg17hrwd4wvcv"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_y7elf"]
+[ext_resource type="Texture2D" uid="uid://c8jlx8u0b7bmo" path="res://Assets/Artifacts/pinkbow.png" id="2_l73rh"]
+
+[resource]
+script = ExtResource("1_y7elf")
+name = "Pinkbow"
+texture = ExtResource("2_l73rh")
+cost = 575
+description = "*0.5X flat multiplier on money"
+function = "pinkbow"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

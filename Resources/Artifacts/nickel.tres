@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://cv1k1gy5nsphl"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_dhliw"]
+[ext_resource type="Texture2D" uid="uid://8nrdca8x7dcd" path="res://Assets/Artifacts/nickel.png" id="2_dhliw"]
+
+[resource]
+script = ExtResource("1_dhliw")
+name = "nickel"
+texture = ExtResource("2_dhliw")
+cost = 525
+description = "+5$ per safe cell"
+function = "nickel"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

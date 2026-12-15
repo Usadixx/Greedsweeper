@@ -6,29 +6,34 @@ signal cell_revealed(cell : Cell)
 
 @export var width : int = 10
 @export var height : int = 10
-@export var mines : int = 30
+@export var mines : int = 12
 @export var boards_per_round : int = 3
 
 var cells : Dictionary = {
 	"empty" : [],
 	"mines" : []
 }
-var board_count : int = 0
+var board_count : int = 1
 
 const source_id : int = 0
 const alt_id : int = 1
 
 func _ready() -> void:
+	board_count = 0
 	Globals.round_start.connect(_on_round_start)
 	new_board()
 
 func _on_round_start():
-	board_count = 0
+	board_count = 1
 	@warning_ignore("integer_division")
 	boards_per_round = maxi(3 - int(Globals.round_number / 2), 1)
+	@warning_ignore("integer_division")
+	mines = mini(mines + int(Globals.round_number / 2), 32)
 	flip_midpoint()
 
 func new_board():
+	print_stack()
+	if Globals.artifacts.has("minefield"): mines += 5
 	board_count += 1
 	Globals.board_count = board_count
 	cells["empty"].clear()
@@ -37,10 +42,11 @@ func new_board():
 	while get_active_cells().size() < (width * height):
 		await get_tree().process_frame
 	for i in get_active_cells():
+		i.grid_pos = local_to_map(i.position)
 		cells["empty"].append(i)
 	setup_mines()
-	setup_numbers()
 	Globals.cells = cells
+	if Globals.artifacts.has("blueprism"): Globals.add_score(100, Globals.score_pos)
 
 func setup_board():
 	Globals.board = self
@@ -50,14 +56,19 @@ func setup_board():
 
 func setup_mines():
 	var placed : int = 0
+	var tries : int = 0
 	while placed < mines:
-		var idx = randi() % cells["empty"].size()
-		if !cells["empty"][idx].has_mine:
-			cells["empty"][idx].has_mine = true
-			cells["mines"].append(cells["empty"][idx])
-			cells["empty"].erase(cells["empty"][idx])
+		tries += 1
+		var cell : Cell = cells["empty"].pick_random()
+		if cell.neighbors < randi_range(2, 4) or tries > 300:
+			cell.has_mine = true
+			cells["mines"].append(cell)
+			cells["empty"].erase(cell)
 			placed += 1
-	print(placed)
+			var around := get_neighbors(cell.grid_pos)
+			for other : Cell in cells["empty"]:
+				if other.grid_pos in around:
+					other.neighbors += 1
 
 func setup_numbers():
 	var mine_pos := []
@@ -128,6 +139,8 @@ func check_clear():
 			Globals.board_clear.emit()
 			Globals.round_number += 1
 			if Globals.artifacts.has("redprism"): Globals.permanent_mult += 0.125
+			if Globals.artifacts.has("piggybank") and Globals.curent_score > 0:
+				Globals.add_score(int(Globals.curent_score * 0.1), Globals.score_pos)
 			Globals.board_count = 0
 			await get_tree().create_timer(1.0).timeout
 			Globals.round_clear.emit()
@@ -155,6 +168,6 @@ func get_neighbors(cell : Vector2i) -> Array:
 func get_active_cells() -> Array:
 	var active : Array = []
 	for child in get_children():
-		if child is Cell and not child.is_queued_for_deletion():
+		if child is Cell and !child.is_queued_for_deletion():
 			active.append(child)
 	return active

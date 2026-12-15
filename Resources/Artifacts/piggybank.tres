@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://ccuato1mgtqgl"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_ulgn6"]
+[ext_resource type="Texture2D" uid="uid://brye2mfexvewm" path="res://Assets/Artifacts/piggybank.png" id="2_ulgn6"]
+
+[resource]
+script = ExtResource("1_ulgn6")
+name = "Piggybank"
+texture = ExtResource("2_ulgn6")
+cost = 800
+description = "gain +10% interest when round ends"
+function = "piggybank"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

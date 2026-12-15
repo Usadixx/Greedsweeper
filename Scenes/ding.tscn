@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c16igg8lkj5u8"]
+
+[ext_resource type="AudioStream" uid="uid://0yffvke5uvuy" path="res://SFX/money.wav" id="1_dbvs3"]
+
+[node name="Ding" type="AudioStreamPlayer" unique_id=401670343]
+stream = ExtResource("1_dbvs3")
+volume_db = -5.0
+pitch_scale = 0.5
+bus = &"SFX"

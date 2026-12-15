@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://uiwwfrynwmew"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_lhdqm"]
+[ext_resource type="Texture2D" uid="uid://l8hgw05ykgpm" path="res://Assets/Artifacts/chocholate.png" id="2_82v70"]
+
+[resource]
+script = ExtResource("1_lhdqm")
+name = "Chocolate"
+texture = ExtResource("2_82v70")
+cost = 750
+description = "-10% from quota"
+function = "chocolate"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

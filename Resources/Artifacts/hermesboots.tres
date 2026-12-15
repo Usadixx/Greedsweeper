@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://dqu2cdeokfuow"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_g3cmr"]
+[ext_resource type="Texture2D" uid="uid://npcj68ffjgal" path="res://Assets/Artifacts/hermesboots.png" id="2_o0rv6"]
+
+[resource]
+script = ExtResource("1_g3cmr")
+name = "Hermes Boots"
+texture = ExtResource("2_o0rv6")
+cost = 250
+description = "*2.0 multiplier to speed"
+function = "hermesboots"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

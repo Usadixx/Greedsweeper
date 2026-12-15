@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://lkvakdl64frt"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_3i0ww"]
+[ext_resource type="Texture2D" uid="uid://ud3crp6wjyvx" path="res://Assets/Artifacts/Minefield.png" id="2_qfg8k"]
+
+[resource]
+script = ExtResource("1_3i0ww")
+name = "Minefield"
+texture = ExtResource("2_qfg8k")
+cost = 1050
+description = "Spawns 5 more mines but 0.1X multiplier per mine"
+function = "minefield"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://cabn8n442a2ok"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_sg2le"]
+[ext_resource type="Texture2D" uid="uid://tjxvvs45cwnm" path="res://Assets/Artifacts/battery.png" id="2_q1y33"]
+
+[resource]
+script = ExtResource("1_sg2le")
+name = "Battery"
+texture = ExtResource("2_q1y33")
+cost = 500
+description = "+15 combo level every board"
+function = "battery"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

@@ -7,6 +7,10 @@
 [ext_resource type="FontFile" uid="uid://rw4hsvyb0n24" path="res://dpcomic.ttf" id="3_d5rym"]
 [ext_resource type="Texture2D" uid="uid://t0c3bq85m1oc" path="res://Assets/boom.png" id="6_2nn5k"]
 [ext_resource type="Texture2D" uid="uid://caq8cubihc23u" path="res://Assets/border.png" id="7_gk7jc"]
+[ext_resource type="AudioStream" uid="uid://ldyr5kbthfu8" path="res://SFX/explosion.wav" id="8_gk7jc"]
+[ext_resource type="AudioStream" uid="uid://dg6t0l4xisl6v" path="res://SFX/boom (1).wav" id="8_utqf3"]
+[ext_resource type="AudioStream" uid="uid://tyak4yfbp1i6" path="res://SFX/boom (2).wav" id="9_qm28s"]
+[ext_resource type="AudioStream" uid="uid://cgtgjtxxv20wd" path="res://SFX/boom (3).wav" id="10_7n3c2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_24dme"]
 atlas = ExtResource("2_7c3yk")
@@ -158,6 +162,15 @@ radius = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 15.0
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g4v7s"]
+random_pitch = 1.1553527
+streams_count = 4
+stream_0/stream = ExtResource("8_utqf3")
+stream_1/stream = ExtResource("9_qm28s")
+stream_2/stream = ExtResource("10_7n3c2")
+stream_3/stream = ExtResource("8_gk7jc")
+stream_3/weight = 0.1
+
 [node name="Cell" type="Node2D" unique_id=703442066]
 script = ExtResource("1_7c3yk")
 
@@ -221,5 +234,11 @@ unique_name_in_owner = true
 shape = SubResource("CircleShape2D_g4v7s")
 disabled = true
 debug_color = Color(0.56850874, 0, 0.110456966, 0.41960785)
+
+[node name="Boom" type="AudioStreamPlayer" parent="." unique_id=667610919]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_g4v7s")
+volume_db = -5.0
+bus = &"SFX"
 
 [connection signal="body_entered" from="ExplosionArea" to="." method="_on_explosion_area_body_entered"]

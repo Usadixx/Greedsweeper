@@ -6,7 +6,11 @@ extends TextureProgressBar
 var combo_level : int = 0
 
 func _ready() -> void:
-	Globals.board_start.connect(timer_pause.bind(false))
+	Globals.board_start.connect(func():
+		timer_pause.bind(false)
+		if Globals.artifacts.has("battery"):
+			combo_level += 15
+		)
 	Globals.board_clear.connect(timer_pause.bind(true))
 	Globals.round_start.connect(timer_pause.bind(false))
 	Globals.round_clear.connect(timer_pause.bind(true))
@@ -27,10 +31,11 @@ func _on_board_cell_revealed(cell: Cell) -> void:
 			if Globals.artifacts.has("xray"): Globals.cells["mines"].pick_random().tile.modulate = Color(1.0, 1.0, 1.0, 0.498)
 			timer.wait_time = maxf(2.5, timer.wait_time - 0.25)
 			max_value = timer.wait_time
+		timer.paused = false
 		timer.start()
 	else:
 		@warning_ignore("narrowing_conversion")
-		combo_level -= combo_level / 2.5
+		combo_level -= combo_level / 4.0
 	combo_level = clamp(combo_level, 0, 999)
 	if combo_level == 0: end_combo()
 

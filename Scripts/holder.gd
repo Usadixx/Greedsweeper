@@ -17,9 +17,15 @@ func artifact_bought(artifact : Artifact):
 	art.art_name.hide()
 	art.desc.hide()
 	art.sell.show()
-	art.sell.text = str(art.sell_value)
+	art.sell.text = "$" + str(art.sell_value)
 
 func sell_artifact(artifact : ArtifactPower):
+	if artifact.data.function == "rkey":
+		Globals.board.flip_board()
+		Globals.board_clear.emit()
+		Globals.artifacts.erase(artifact.data.function)
+		artifact.queue_free()
+		return
 	Globals.curent_score += artifact.sell_value
 	Globals.artifacts.erase(artifact.data.function)
 	artifact.queue_free()

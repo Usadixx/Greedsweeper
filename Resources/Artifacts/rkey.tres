@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://beknqlkp00bk8"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_u7j66"]
+[ext_resource type="Texture2D" uid="uid://dk1b2rnkidfq7" path="res://Assets/Artifacts/rkey.png" id="2_gjubt"]
+
+[resource]
+script = ExtResource("1_u7j66")
+name = "R key"
+texture = ExtResource("2_gjubt")
+cost = 9999
+description = "when sold a new board is created"
+function = "rkey"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

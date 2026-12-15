@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://cpfwe50kc7do"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_m2bat"]
+[ext_resource type="Texture2D" uid="uid://vgwbk67io7jh" path="res://Assets/Artifacts/martshat.png" id="2_m2bat"]
+
+[resource]
+script = ExtResource("1_m2bat")
+name = "Marts hat"
+texture = ExtResource("2_m2bat")
+cost = 146
+description = "the better your combo the faster you are"
+function = "martshat"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

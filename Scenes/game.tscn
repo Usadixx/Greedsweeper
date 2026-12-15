@@ -220,7 +220,6 @@ offset_bottom = 248.0
 alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="HUD/HUD" unique_id=138135392]
-visible = false
 layout_mode = 0
 offset_left = 8.0
 offset_top = 240.0
@@ -274,8 +273,10 @@ offset_top = 27.0
 offset_right = 88.0
 offset_bottom = 67.0
 grow_horizontal = 2
+theme_override_colors/default_color = Color(0.70980394, 0.85490197, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
 theme_override_constants/outline_size = 20
-theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/normal_font_size = 60
 text = "GAME OVER!"
 fit_content = true
 scroll_active = false
@@ -292,7 +293,7 @@ anchor_bottom = 0.8308824
 offset_left = 18.5
 offset_right = -18.5
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 size_flags_vertical = 4
 theme_override_colors/font_outline_color = Color(0.19607843, 0.13333334, 0.22745098, 1)
 theme_override_constants/outline_size = 5
@@ -303,7 +304,6 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_85qyi")
 theme_override_styles/hover = SubResource("StyleBoxTexture_85qyi")
 theme_override_styles/focus = SubResource("StyleBoxTexture_iivbl")
 text = "Main Menu"
-metadata/_edit_use_anchors_ = true
 
 [connection signal="cell_revealed" from="Gameplay/Board" to="HUD/HUD/ComboBar" method="_on_board_cell_revealed"]
 [connection signal="pressed" from="HUD/Gameover/Panel/MainMenu" to="." method="_on_main_menu_pressed"]

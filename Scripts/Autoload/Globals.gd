@@ -1,7 +1,7 @@
 extends Node
 
 signal score_changed(amount : int)
-signal board_count_changed()
+signal board_count_changed(count : int)
 @warning_ignore("unused_signal")
 signal change_scene(scene : String)
 @warning_ignore("unused_signal")
@@ -26,7 +26,7 @@ var board_count : int = 0:
 	set(new):
 		if board_count != new:
 			board_count = new
-			board_count_changed.emit()
+			board_count_changed.emit(board_count)
 
 # for the playwr
 var player_pos : Vector2
@@ -35,7 +35,7 @@ var artifacts : Array[String] = []
 #for score
 
 var canvas_layer : CanvasLayer
-var score_pos : Vector2 = Vector2(384, 120)
+var score_pos : Vector2 = Vector2(350, 120)
 var high_Score : int = 0
 var curent_score : int = 0:
 	set(new):
@@ -47,6 +47,7 @@ var combo_level : int = 0
 var quota_needed : int = 0
 var round_number : int = 1
 var permanent_mult : float = 0
+var streak : int = 0
 
 func _ready() -> void:
 	load_high_score()
@@ -58,7 +59,7 @@ func add_score(amount : int, from : Vector2):
 	canvas_layer.call_deferred("add_child", display)
 	display.global_position = from
 	curent_score += amount
-	tween.tween_property(display, "global_position", score_pos, 1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUINT)
+	tween.tween_property(display, "global_position", score_pos, randf_range(1, 1.5)).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUINT)
 	await tween.finished
 	display.queue_free()
 

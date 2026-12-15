@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://0e5ne7p3p18v" path="res://Scripts/reactor.gd" id="1_ro6uq"]
 [ext_resource type="PackedScene" uid="uid://d2itnqu75p688" path="res://Scenes/border.tscn" id="2_0n0h6"]
 [ext_resource type="Texture2D" uid="uid://6xx0fihpcu75" path="res://Assets/Character/Reactions/success.png" id="3_l55j1"]
+[ext_resource type="Texture2D" uid="uid://dthb84ehkg7lp" path="res://Assets/Character/Reactions/unlucky.png" id="4_l55j1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0n0h6"]
 atlas = ExtResource("1_225tm")
@@ -24,6 +25,14 @@ region = Rect2(120, 0, 120, 120)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ue3rs"]
 atlas = ExtResource("3_l55j1")
 region = Rect2(240, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e85qs"]
+atlas = ExtResource("4_l55j1")
+region = Rect2(0, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8eqr"]
+atlas = ExtResource("4_l55j1")
+region = Rect2(120, 0, 120, 120)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -51,6 +60,17 @@ animations = [{
 "loop": 1,
 "name": &"success",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e85qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8eqr")
+}],
+"loop": 1,
+"name": &"unlucky",
+"speed": 2.5
 }]
 
 [node name="Reactor" type="Control" unique_id=1856909392]

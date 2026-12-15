@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://cmdya5qpx2svf"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_c3lxw"]
+[ext_resource type="Texture2D" uid="uid://bftt65kgbx17q" path="res://Assets/Artifacts/wirecutter.png" id="2_4plug"]
+
+[resource]
+script = ExtResource("1_c3lxw")
+name = "Wirecutter"
+texture = ExtResource("2_4plug")
+cost = 325
+description = "50/50 chance to defuse bomb, no money if defused"
+function = "wirecutter"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

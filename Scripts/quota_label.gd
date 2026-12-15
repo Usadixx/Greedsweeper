@@ -7,8 +7,8 @@ func _ready() -> void:
 	change_quota.call_deferred()
 
 func change_quota():
-	var round_target : int = int(500 * pow(1.7, Globals.round_number))
-	var score_target : int = Globals.curent_score + 500 + (Globals.round_number * 200)
+	var round_target : int = int(500 * pow(1.85, Globals.round_number))
+	var score_target : int = Globals.curent_score + 500 + (Globals.round_number * 250)
 	quota = maxi(round_target, score_target)
 	if Globals.artifacts.has("chocolate"): quota = int(quota * 0.9)
 	Globals.quota_needed = quota

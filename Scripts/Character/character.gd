@@ -2,6 +2,8 @@ extends CharacterBody2D
 class_name Player
 
 @onready var sprite: AnimatedSprite2D = %Sprite
+@onready var step: AudioStreamPlayer = %Step
+@onready var dig: AudioStreamPlayer = %Dig
 
 var tween : Tween = null
 
@@ -12,6 +14,10 @@ var first : bool = true
 func _ready() -> void:
 	Globals.artifact_bought.connect(func(_art):
 		if Globals.artifacts.has("hermesboots"): speed_modifier = 0.5
+		)
+	Globals.board.cell_revealed.connect(func(_cell):
+		if Globals.artifacts.has("martshat"):
+			speed_modifier = 1.0 - (minf(Globals.combo_level, 10) / 20.0)
 		)
 	Globals.board_clear.connect(board_clear)
 	await get_tree().process_frame
@@ -42,6 +48,7 @@ func grid_move(dir : Vector2):
 		tween.parallel().tween_property(self, "global_position", target_pos, 0.065 * speed_modifier).set_trans(Tween.TRANS_SINE)
 		tween.tween_property(sprite, "offset:y", 0, 0.065 * speed_modifier).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUINT)
 		await tween.finished
+		step.play()
 		Globals.player_pos = global_position
 
 func grid_mine():
@@ -51,6 +58,8 @@ func grid_mine():
 		if !is_instance_valid(cell): continue
 		var cell_pos := Globals.board.local_to_map(Globals.board.to_local(cell.global_position))
 		if cell_pos == current:
+			if cell.revealed: return
+			dig.play()
 			if first:
 				first = false
 				cell.money_worth += 50 if Globals.artifacts.has("luckyclover") else 15
@@ -68,11 +77,14 @@ func grid_mine():
 					if is_instance_valid(c) and !c.revealed and c.grid_pos in Globals.board.get_surrounding_cells(current): c.revealed = true
 
 func board_clear():
+	if tween: tween.kill()
+	sprite.offset = Vector2.ZERO
 	can_move = false
+	await get_tree().create_timer(0.25).timeout
 	tween = create_tween()
 	sprite.play("piece")
 	tween.tween_property(self, "global_position", Vector2(136, 40), 0.75).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_interval(0.05)
+	tween.tween_interval(0.35)
 	tween.tween_property(self, "global_position", Globals.board.to_global(Globals.board.map_to_local(Globals.board.get_used_cells().pick_random())), 0.75).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	sprite.play("default")
@@ -82,8 +94,8 @@ func board_clear():
 
 func explode():
 	if Globals.artifacts.has("landmine"): return
-	speed_modifier = 3
-	sprite.modulate =  Color(0.2, 0.357, 0.8)
+	speed_modifier = 2
+	sprite.modulate =  Color(0.227, 0.169, 0.259, 1.0)
 	await get_tree().create_timer(5).timeout
 	@warning_ignore("incompatible_ternary")
 	speed_modifier = 1 if !Globals.artifacts.has("hermesboots") else 0.5

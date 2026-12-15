@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://c2o8fci56bx7o"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_fsfxu"]
+[ext_resource type="Texture2D" uid="uid://duyoykusy58a2" path="res://Assets/Artifacts/landmine.png" id="2_fsfxu"]
+
+[resource]
+script = ExtResource("1_fsfxu")
+name = "Landmine"
+texture = ExtResource("2_fsfxu")
+cost = 350
+description = "Immune to slowdown"
+function = "landmine"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u4o3qx0xtrqn" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Shader" uid="uid://df2wlptk1nehc" path="res://Scripts/Shaders/background.gdshader" id="1_ig7tw"]
+[ext_resource type="AudioStream" uid="uid://bo5nwg43dd0yv" path="res://SFX/Balatro - original by Louis F. - cover by philRaco - v1.2.ogg" id="3_h2yge"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_57qmd"]
 shader = ExtResource("1_ig7tw")
@@ -22,7 +23,15 @@ shader_parameter/pixel_filter = 700.0
 [node name="Main" type="Node" unique_id=1354576675]
 script = ExtResource("1_h2yge")
 
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1903015802]
+stream = ExtResource("3_h2yge")
+pitch_scale = 1.01
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
 [node name="BG" type="ColorRect" parent="." unique_id=297493007]
+unique_name_in_owner = true
 z_index = -1
 material = SubResource("ShaderMaterial_57qmd")
 anchors_preset = 15

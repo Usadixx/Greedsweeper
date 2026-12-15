@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://q7t0c6w38n2v"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_uhlqm"]
+[ext_resource type="Texture2D" uid="uid://tji4qubqgwx6" path="res://Assets/Artifacts/nocap.png" id="2_do2pi"]
+
+[resource]
+script = ExtResource("1_uhlqm")
+name = "No Cap"
+texture = ExtResource("2_do2pi")
+cost = 1100
+description = "Uncaps the combo multiplier"
+function = "nocap"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://5w16qm5nwo81"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_47syv"]
+[ext_resource type="Texture2D" uid="uid://bnvq43jkv7mr7" path="res://Assets/Artifacts/friendlysmile.png" id="2_i4g43"]
+
+[resource]
+script = ExtResource("1_47syv")
+name = "Friendly Smile"
+texture = ExtResource("2_i4g43")
+cost = 700
+description = "+0.1X cell worth per safe neighbor"
+function = "friendlysmile"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

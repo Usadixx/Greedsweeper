@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://wtr33xll3nc6"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_riw07"]
+[ext_resource type="Texture2D" uid="uid://c7ofv57ckprfh" path="res://Assets/Artifacts/slotmachine.png" id="2_0pyxi"]
+
+[resource]
+script = ExtResource("1_riw07")
+name = "Slot Machine"
+texture = ExtResource("2_0pyxi")
+cost = 777
+description = "1 free reroll, tiles have a chance to be 2X or 0.5X"
+function = "slotmachine"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

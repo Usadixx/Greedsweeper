@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://besrvqrk3g0rs"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_2l6pu"]
+[ext_resource type="Texture2D" uid="uid://danv542mxr86b" path="res://Assets/Artifacts/cubicbomb.png" id="2_r2aqb"]
+
+[resource]
+script = ExtResource("1_2l6pu")
+name = "Cubic Bomb"
+texture = ExtResource("2_r2aqb")
+cost = 850
+description = "all digs are in 4 direction, mines are not digged"
+function = "cubicbomb"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://b5y1r656wvr7w"]
+
+[ext_resource type="Script" uid="uid://bw0i46ryaloxm" path="res://Resources/artifact_template.gd" id="1_td0an"]
+[ext_resource type="Texture2D" uid="uid://dgvko88f8x6ar" path="res://Assets/Artifacts/taxreturn.png" id="2_td0an"]
+
+[resource]
+script = ExtResource("1_td0an")
+name = "Tax Return"
+texture = ExtResource("2_td0an")
+cost = 800
+description = "+15$ for every unrevealed tile"
+function = "taxreturn"
+metadata/_custom_type_script = "uid://bw0i46ryaloxm"
